@@ -30,6 +30,9 @@ node server.mjs
 
 Samla in GitHub-användarnamn och bjud in deltagarna via **Settings → Collaborators → Add people**. Varje utvecklare accepterar sin egen inbjudan. En collaborator har läs- och skrivåtkomst till detta privata repo. Dela ut en branch per grupp och prova med ett deltagarkonto att repot öppnas och att gruppen kan pusha till sin branch.
 
-GitHub-åtkomst gäller övningsrepot. För inloggning i själva Harness Lab och för gruppens livevy använder deltagarna länkarna och inloggningsuppgifterna som workshopledaren lämnar ut.
+## Öppna labbet och livevyn
+
+- [Harness Lab](https://harness-lab.onrender.com/) öppnar labbets inloggning. Använd PIN-koden som workshopledaren delar ut.
+- [Vibe-Labs publicerade grundmall](https://vass-vibe-lab-template.onrender.com/) visar startläget. Workshopledaren delar gruppens egen liveadress när den finns.
 
 [GitHubs guide för inbjudningar](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository) · [GitHubs guide för Codespaces](https://docs.github.com/en/codespaces/developing-in-a-codespace/creating-a-codespace-for-a-repository)
