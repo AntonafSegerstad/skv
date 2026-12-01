@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vibe-Lab · Grundmall</title>
+<style>
+:root{color-scheme:light;font:16px/1.5 system-ui;color:#202d3a;background:#f4f5ef}
+body{margin:0}header,main{padding:1.2rem max(6vw,1rem)}header{border-bottom:1px solid #bdc6bf;display:flex;align-items:center;justify-content:space-between}a{color:inherit}
+main{max-width:64rem;margin:9vh auto}h1{font-size:clamp(2.4rem,7vw,5rem);letter-spacing:-.06em;margin:0 0 1rem}button{font:inherit;background:#214a44;color:white;padding:.65rem 1.25rem;border:0;border-radius:.4rem;cursor:pointer}output{display:block;margin:1rem 0}
+</style></head><body><header><strong>Vibe-Lab</strong><a href="#start">Start</a></header><main id="start"><h1>Grundmall</h1><p>Här bygger gruppen sina moduler.</p><button id="status">Visa serverstatus</button><output aria-live="polite"></output></main>
+<script>
+document.querySelector("#status").addEventListener("click", async () => {
+  const output = document.querySelector("output");
+  try {
+    const response = await fetch("/api/status");
+    if (!response.ok) throw new Error();
+    const data = await response.json();
+    output.textContent = "Servern svarar · " + new Date(data.time).toLocaleTimeString("sv-SE");
+  } catch { output.textContent = "Kunde inte hämta serverstatus."; }
+});
+</script></body></html>
