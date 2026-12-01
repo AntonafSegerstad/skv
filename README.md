@@ -6,7 +6,7 @@ Det här är övningsrepot för gruppernas moduler. Grundmallen innehåller en w
 
 1. Ge workshopledaren ditt GitHub-användarnamn.
 2. Logga in på det kontot och acceptera repositoryinbjudan från GitHub.
-3. Öppna [Vibe-Lab Workshop](https://github.com/AntonafSegerstad/vibe-lab-workshop). Om GitHub visar 404, kontrollera att inbjudan är accepterad och att du är inloggad på rätt konto.
+3. Öppna [Vibe-Lab Workshop](https://github.com/AntonafSegerstad/skv). Om GitHub visar 404, kontrollera att inbjudan är accepterad och att du är inloggad på rätt konto.
 
 ## Öppna i Codespaces
 
@@ -19,8 +19,8 @@ Det här är övningsrepot för gruppernas moduler. Grundmallen innehåller en w
 ## Kör lokalt
 
 ```bash
-git clone https://github.com/AntonafSegerstad/vibe-lab-workshop.git
-cd vibe-lab-workshop
+git clone https://github.com/AntonafSegerstad/skv.git
+cd skv
 node server.mjs
 ```
 
