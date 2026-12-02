@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKV Preview</title>
+  <style>
+    :root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #10141c; color: #eaf0f9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: 18px 26px; border-bottom: 1px solid #2d3747; display: flex; flex-wrap: wrap; align-items: end; gap: 16px 30px; }
+    h1 { margin: 0; font-size: 1.65rem; letter-spacing: -.04em; }
+    h2 { margin: 0; font-size: 1rem; }
+    form, .actions, .bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .bar { justify-content: space-between; min-height: 36px; }
+    input, button, select, textarea { font: inherit; }
+    input, button, select, .button { padding: 8px 11px; border: 1px solid #41506a; border-radius: 6px; background: #202a3a; color: inherit; }
+    input { width: 7rem; }
+    button, select, .button { cursor: pointer; }
+    button:disabled { opacity: .48; cursor: default; }
+    button.primary { background: #9af4c9; border-color: #9af4c9; color: #0e2b23; font-weight: 700; }
+    a { color: #a4d6ff; }
+    .button { text-decoration: none; }
+    main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr); gap: 16px; padding: 16px; }
+    section { min-width: 0; padding: 14px; background: #171e2a; border: 1px solid #2d3747; border-radius: 8px; }
+    #frame, #empty { width: 100%; height: max(580px, calc(100dvh - 169px)); border: 1px solid #41506a; border-radius: 6px; margin-top: 10px; }
+    #frame { background: white; }
+    #empty { display: grid; place-items: center; color: #bbc8da; text-align: center; padding: 16px; }
+    [hidden] { display: none !important; }
+    #revision { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    code { color: #b8c8dd; }
+    textarea, pre { width: 100%; background: #10141c; border: 1px solid #41506a; border-radius: 6px; padding: 12px; color: #edf4ff; font: .9rem/1.5 ui-monospace, Consolas, monospace; }
+    textarea { min-height: 240px; resize: vertical; margin: 10px 0; tab-size: 2; }
+    pre { min-height: 110px; max-height: 32vh; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #status { font-weight: 650; color: #b8c8dd; }
+    #status[data-state=passed] { color: #9af4c9; }
+    #status[data-state=failed] { color: #ffaaa0; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } #frame, #empty { height: 65dvh; min-height: 380px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SKV Preview</h1>
+    <form id="open">
+      <label for="number">PR-nummer</label>
+      <input id="number" type="number" min="1" step="1" placeholder="1" required>
+      <button class="primary" id="open-button" type="submit">Öppna PR</button>
+    </form>
+  </header>
+  <main>
+    <section aria-label="Förhandsvisning">
+      <div class="bar">
+        <div id="revision">
+          <h2>Förhandsvisning</h2>
+          <a id="github-link" target="_blank" rel="noopener" hidden></a>
+          <code id="commit"></code>
+        </div>
+        <div class="actions">
+          <a class="button" id="full-page" target="_blank" rel="noopener" hidden>Öppna hela sidan</a>
+          <button id="stop" type="button" hidden>Stäng</button>
+        </div>
+      </div>
+      <div id="empty">Ange numret på en pull request i AntonafSegerstad/skv.</div>
+      <iframe id="frame" title="Sidan från pull requesten" sandbox="allow-scripts allow-same-origin allow-forms" hidden></iframe>
+    </section>
+    <section aria-labelledby="test-heading">
+      <div class="bar">
+        <h2 id="test-heading">Testa PR-versionen</h2>
+        <select id="type" aria-label="Testtyp">
+          <option value="ui">UI-test · Playwright</option>
+          <option value="technical">Tekniskt test · Node.js</option>
+        </select>
+      </div>
+      <textarea id="source" aria-label="JavaScript-test" spellcheck="false"></textarea>
+      <div class="actions">
+        <button id="run" type="button" class="primary" disabled>Kör mitt test</button>
+        <button id="suite" type="button" disabled>Kör repots tester</button>
+      </div>
+      <p id="status" role="status">Redo att öppna en PR.</p>
+      <pre id="output" aria-label="Körningslogg" tabindex="0"></pre>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const templates = {
+      ui: [
+        "const { test } = require('node:test');",
+        "const assert = require('node:assert/strict');",
+        "const { chromium } = require('playwright');",
+        "",
+        "test('Startsidan har en synlig huvudrubrik', async (t) => {",
+        "  const browser = await chromium.launch();",
+        "  t.after(() => browser.close());",
+        "  const page = await browser.newPage();",
+        "  await page.goto(process.env.BASE_URL);",
+        "  const heading = page.getByRole('heading', { level: 1 }).first();",
+        "  await heading.waitFor({ state: 'visible' });",
+        "  assert.match(await heading.innerText(), /\\S/);",
+        "});",
+      ].join('\n'),
+      technical: [
+        "import { test } from 'node:test';",
+        "import assert from 'node:assert/strict';",
+        "",
+        "test('Varukorgens API svarar med en lista', async () => {",
+        "  const response = await fetch(process.env.BASE_URL + '/api/cart');",
+        "  assert.equal(response.status, 200);",
+        "  assert.ok(Array.isArray((await response.json()).items));",
+        "});",
+      ].join('\n'),
+    };
+    const drafts = { ...templates };
+    for (const kind of Object.keys(templates)) {
+      try { drafts[kind] = localStorage.getItem('skv-preview-' + kind) ?? templates[kind]; } catch {}
+    }
+    let active = null;
+    let locked = false;
+    let sending = false;
+    $('source').value = drafts[$('type').value];
+    $('type').addEventListener('change', () => { $('source').value = drafts[$('type').value]; updateButtons(); });
+    $('source').addEventListener('input', () => {
+      const kind = $('type').value;
+      drafts[kind] = $('source').value;
+      try { localStorage.setItem('skv-preview-' + kind, drafts[kind]); } catch {}
+      updateButtons();
+    });
+
+    function updateButtons() {
+      $('open-button').disabled = locked || sending;
+      $('stop').disabled = locked || sending;
+      $('run').disabled = locked || sending || !active || !$('source').value.trim();
+      $('suite').disabled = locked || sending || !active;
+    }
+
+    function render(data) {
+      if (active?.url !== data.active?.url) {
+        const preview = data.active;
+        $('frame').hidden = !preview;
+        $('empty').hidden = Boolean(preview);
+        $('github-link').hidden = !preview;
+        $('full-page').hidden = !preview;
+        $('stop').hidden = !preview;
+        $('commit').textContent = preview?.sha.slice(0, 12) ?? '';
+        if (preview) {
+          $('frame').src = preview.url;
+          $('full-page').href = preview.url;
+          $('github-link').href = 'https://github.com/AntonafSegerstad/skv/pull/' + preview.number;
+          $('github-link').textContent = 'PR #' + preview.number;
+        } else {
+          $('frame').removeAttribute('src');
+        }
+      }
+      active = data.active;
+      locked = data.job?.status === 'running';
+      const state = data.job?.status ?? '';
+      $('status').dataset.state = state;
+      $('status').textContent = ({
+        running: 'Körning pågår …',
+        failed: data.job?.kind === 'preview' ? 'Previewn kunde inte öppnas' : 'Testkörningen misslyckades',
+        passed: ({ preview: 'Previewn är igång', stop: 'Previewn är stängd' })[data.job?.kind] ?? 'Testkörningen lyckades',
+      })[state] ?? 'Redo att öppna en PR.';
+      $('output').textContent = data.job?.output ?? '';
+      updateButtons();
+    }
+
+    async function request(path, body) {
+      const response = await fetch('/api/' + path, body && {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      return data;
+    }
+
+    async function submit(path, body) {
+      sending = true;
+      updateButtons();
+      try {
+        render(await request(path, body));
+      } catch (error) {
+        $('status').textContent = error.message;
+        $('status').dataset.state = 'failed';
+      } finally {
+        sending = false;
+        updateButtons();
+      }
+    }
+
+    $('open').addEventListener('submit', (event) => {
+      event.preventDefault();
+      submit('preview', { number: $('number').valueAsNumber });
+    });
+    $('stop').addEventListener('click', () => submit('stop', {}));
+    $('run').addEventListener('click', () => submit('test', { kind: $('type').value, source: $('source').value, sha: active.sha }));
+    $('suite').addEventListener('click', () => submit('test', { kind: 'repository', sha: active.sha }));
+
+    async function poll() {
+      if (!sending) {
+        try {
+          const data = await request('status');
+          if (!sending) render(data);
+        } catch {
+          $('status').textContent = 'Kontakten med kontrollpanelen försvann.';
+          $('status').dataset.state = 'failed';
+        }
+      }
+      setTimeout(poll, 1200);
+    }
+    poll();
+  </script>
+</body>
+</html>
