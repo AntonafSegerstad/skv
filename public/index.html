@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kretsverket | Datorbyggaren</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><p class="eyebrow">KRETSVERKET • DATASERVICE SEDAN 1972</p><h1>BYGG DIN DATOR</h1><p>Välj delar. Vi kontrollerar att de passar ihop.</p></header>
+  <main>
+    <p id="catalog-message" class="notice" role="status">Laddar katalogen …</p>
+    <button id="retry-button" class="secondary" hidden>Försök igen</button>
+    <section id="builder" hidden>
+      <div id="component-grid" aria-label="Välj datorkomponenter"></div>
+      <aside class="build-panel">
+        <h2>DIN BYGGLISTA</h2><ul id="build-list"></ul>
+        <p id="compatibility-status" class="status" role="status">Ofullständigt</p>
+        <ul id="compatibility-errors" class="errors" aria-live="polite"></ul>
+        <button id="cart-button" disabled>Lägg i varukorg</button>
+      </aside>
+    </section>
+    <section class="cart-panel"><h2>VARUKORG</h2><div id="cart-items">Varukorgen är tom.</div></section>
+  </main>
+  <footer>Kretsverket • Kvalitetsdelar för ditt nästa bygge</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
