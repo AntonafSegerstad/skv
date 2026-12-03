@@ -1,4 +1,4 @@
-const CATEGORY_LABELS = { processor: 'Processor', motherboard: 'Moderkort', ram: 'RAM', graphicsCard: 'Grafikkort', ssd: 'SSD', powerSupply: 'Nätaggregat', case: 'Chassi' };
+const CATEGORY_LABELS = { motherboard: 'Moderkort', processor: 'Processor', ram: 'RAM', graphicsCard: 'Grafikkort', ssd: 'SSD', powerSupply: 'Nätaggregat', case: 'Chassi' };
 const state = { catalog: [], selected: {}, availability: {}, requestNumber: 0, availabilityRequestNumber: 0, sending: false };
 const byId = (id) => document.getElementById(id);
 
