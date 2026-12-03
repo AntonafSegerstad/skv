@@ -1,15 +1,36 @@
-# Kretsverket – SDD Development Suite
-Startpaket för AI-styrd utveckling under tävlingen.
+# Kretsverket – PC-byggare
 
-1. Lägg referensbilder i design/70s, design/80s och design/90s.
-2. Öppna projektmappen i din IDE och starta din CLI där.
-3. Läs AGENTS.md och specs/open-decisions.md; godkänn eller förtydliga öppna beslut.
-4. Använd startprompten nedan.
+En lokal Node.js-webbplats med 90-talsdesign. Webbplatsen hämtar katalogen
+från API:t och kontrollerar komponenters kompatibilitet.
 
-## Startprompt
-> Du ska tillsammans med mig utveckla Kretsverkets webbplats enligt SDD. Läs AGENTS.md och alla specifikationer, analysera seedkatalogen och referensbilderna för mitt valda designspråk. Skapa plan och tasks innan implementation. Skapa katalog-API:t under processen och hämta produktdata dynamiskt. Arbeta test-first, verifiera mot gemensamma acceptanskriterier och ändra inga beställarkrav utan godkännande. Jag är ansvarig utvecklare; du är implementerande AI-agent.
+## Starta lokalt
 
-## Process
-Specification → Clarification → Plan → Tasks → Test-first implementation → Verification → Review → Deployment.
+1. Öppna terminalen i projektmappen.
+2. Kör `node server.mjs`.
+3. Öppna `http://localhost:3000`.
 
-API:t och webbplatsen är ännu inte implementerade. `data/catalog.json` är seeddata. Utvecklaren dokumenterar faktiska körkommandon och API-adress här när lösningen byggts.
+Om port 3000 används kan du välja en annan port i PowerShell:
+`$env:PORT=3001; node server.mjs`.
+
+## Kör tester
+
+Kör `node --test`.
+
+Senaste lokala kontroll, 2026-12-03: 12 av 12 automatiska tester passerade.
+
+## Katalog-API
+
+`GET /api/catalog` returnerar alla sju produktkategorier. API:t läser
+`data/runtime-catalog.json` för varje anrop. Den filen skapas automatiskt från
+`data/catalog.json` när servern startar första gången. Seedfilen ändras inte.
+
+Ändra eller lägg till en produkt i `data/runtime-catalog.json`. Klicka sedan
+på **Hämta katalog på nytt** i webbplatsen. Klienten behöver inte byggas om.
+
+## Känd begränsning
+
+Katalogen saknar fullständig data för SATA- och M.2-anslutningar. Därför visas
+lagringskontrollen som **ej verifierad** och slutförande blockeras. Detta följer
+det godkända beslutet att okänd lagringsdata inte får räknas som kompatibel.
+
+Ingen order, varukorg, betalning eller kundpris ingår.
