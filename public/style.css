@@ -1,0 +1,35 @@
+@font-face { font-family: Arimo; src: url('/fonts/Arimo-Variable.ttf'); }
+@font-face { font-family: Plex; src: url('/fonts/IBMPlexMono-Regular.ttf'); }
+
+:root { --ink: #171b28; --paper: #ddd7c7; --panel: #f1ecd9; --blue: #163b82; --teal: #047d82; --red: #a12632; --line: #69655e; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: #9c9b95 linear-gradient(135deg, #bbb7ac, #858784); font-family: Arimo, Arial, sans-serif; }
+button, select { font: inherit; }
+.masthead { padding: 2.3rem max(1rem, calc((100% - 72rem) / 2)); color: #fff; background: linear-gradient(90deg, var(--blue), #2860b9); border-bottom: .35rem solid #101f48; text-shadow: 2px 2px #101f48; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: .25rem; font-size: clamp(2.2rem, 6vw, 4.6rem); letter-spacing: -.08em; }
+h2 { font-size: 1.45rem; }
+h3 { margin-bottom: .5rem; font-size: 1rem; }
+.eyebrow { margin-bottom: .45rem; font: .75rem Plex, monospace; letter-spacing: .1em; }
+main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(18rem, 1fr); gap: 1rem; max-width: 72rem; margin: 1.2rem auto; padding: 0 1rem; }
+.catalogue-panel, .build-panel { background: var(--panel); border: 3px ridge #faf7ed; box-shadow: 5px 5px 0 #55544f; padding: 1rem; }
+.panel-title { display: flex; justify-content: space-between; gap: 1rem; align-items: start; border-bottom: 2px solid var(--line); }
+button { padding: .55rem .8rem; border: 3px outset #faf7ed; color: #fff; background: var(--blue); cursor: pointer; }
+button:active { border-style: inset; }
+button:focus-visible, select:focus-visible { outline: 3px solid #e55c00; outline-offset: 2px; }
+button:disabled { color: #777; background: #b6b0a2; cursor: not-allowed; }
+.message { min-height: 1.4rem; font-size: .9rem; }
+.catalogue { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; }
+.component-card { min-width: 0; padding: .85rem; border: 2px solid var(--line); background: #e2dccd; }
+select { width: 100%; padding: .45rem; border: 2px inset #fff; color: var(--ink); background: #fffdf5; }
+.product-details { min-height: 4.5rem; margin: .7rem 0 0; font: .78rem/1.45 Plex, monospace; overflow-wrap: anywhere; }
+.build-panel { align-self: start; }
+.overall-status { padding: .65rem; font-weight: 700; border-left: .5rem solid var(--line); background: #fffdf5; }
+.overall-status.incomplete { border-color: #a66a00; }.overall-status.blocked { border-color: var(--red); }.overall-status.compatible { border-color: var(--teal); }
+.selected-parts, .checks { padding: 0; list-style: none; }
+.selected-parts li, .checks li { margin: .4rem 0; padding: .45rem; border: 1px solid var(--line); font-size: .9rem; }
+.missing { background: #eee6d3; }.selected { background: #e4f0e6; }
+.check.pass { border-left: .4rem solid var(--teal); }.check.fail { border-left: .4rem solid var(--red); }.check.unverified { border-left: .4rem solid #a66a00; }.check.pending { border-left: .4rem solid #777; }
+.checkout { width: 100%; margin-top: .75rem; font-weight: 700; }
+footer { padding: 1rem; color: #fff; background: var(--ink); text-align: center; font-size: .78rem; }
+@media (max-width: 720px) { main { grid-template-columns: 1fr; padding: 0 .7rem; } .panel-title { display: block; } .panel-title button { margin-bottom: .8rem; } .catalogue { grid-template-columns: 1fr; } }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Bygg en kompatibel dator hos Kretsverket.">
+    <title>Kretsverket | PC-byggare</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <p class="eyebrow">EST. 1998 · KOMPATIBILITETSKONTROLL</p>
+      <h1>Kretsverket</h1>
+      <p>Bygg din dator, del för del.</p>
+    </header>
+    <main>
+      <section class="catalogue-panel" aria-labelledby="catalogue-title">
+        <div class="panel-title">
+          <div>
+            <p class="eyebrow">KATALOG</p>
+            <h2 id="catalogue-title">Välj komponenter</h2>
+          </div>
+          <button id="reload-catalog" type="button">Hämta katalog på nytt</button>
+        </div>
+        <p id="catalogue-message" class="message" role="status">Hämtar katalogen...</p>
+        <div id="catalogue" class="catalogue" aria-live="polite"></div>
+      </section>
+
+      <aside class="build-panel" aria-labelledby="build-title">
+        <p class="eyebrow">DIN DATOR</p>
+        <h2 id="build-title">Byggstatus</h2>
+        <p id="overall-status" class="overall-status" role="status"></p>
+        <ul id="selected-parts" class="selected-parts"></ul>
+        <h3>Kompatibilitet</h3>
+        <ul id="checks" class="checks"></ul>
+        <button id="checkout" class="checkout" type="button" disabled>Slutför bygge</button>
+        <p id="checkout-message" class="message" role="status"></p>
+      </aside>
+    </main>
+    <footer>Produktdata: TechFuelHQ PC Builder Parts Dataset, CC BY 4.0.</footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
