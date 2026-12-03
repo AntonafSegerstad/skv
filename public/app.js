@@ -1,5 +1,5 @@
 const CATEGORY_LABELS = { processor: 'Processor', motherboard: 'Moderkort', ram: 'RAM', graphicsCard: 'Grafikkort', ssd: 'SSD', powerSupply: 'Nätaggregat', case: 'Chassi' };
-const state = { catalog: [], selected: {}, availability: {}, requestNumber: 0, sending: false };
+const state = { catalog: [], selected: {}, availability: {}, requestNumber: 0, availabilityRequestNumber: 0, sending: false };
 const byId = (id) => document.getElementById(id);
 
 function displayName(component) { return component.name || component.model || component.id; }
@@ -46,9 +46,11 @@ function renderChoices() {
 }
 
 async function updateAvailability() {
+  const requestNumber = ++state.availabilityRequestNumber;
   const response = await fetch('/api/availability', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ selectedComponentIds: selectedIds() }) });
   if (!response.ok) throw new Error('Kompatibiliteten kunde inte kontrolleras.');
-  state.availability = (await response.json()).availability;
+  const result = await response.json();
+  if (requestNumber === state.availabilityRequestNumber) state.availability = result.availability;
 }
 
 function renderBuild() {
@@ -66,7 +68,13 @@ async function checkBuild() {
     const errors = [...result.errors, ...result.missingCategories.map((category) => `${CATEGORY_LABELS[category]} saknas.`)];
     byId('compatibility-errors').replaceChildren(...errors.map((error) => Object.assign(document.createElement('li'), { textContent: error })));
     byId('cart-button').disabled = result.status !== 'Kompatibelt' || state.sending;
-  } catch { byId('compatibility-status').textContent = 'Kontrollen kunde inte utföras.'; }
+  } catch {
+    if (requestNumber !== state.requestNumber) return;
+    byId('compatibility-status').textContent = 'Kontrollen kunde inte utföras.';
+    byId('compatibility-status').className = 'status';
+    byId('compatibility-errors').replaceChildren(Object.assign(document.createElement('li'), { textContent: 'Kontrollen kunde inte utföras. Försök igen.' }));
+    byId('cart-button').disabled = true;
+  }
 }
 
 async function addToCart() {
