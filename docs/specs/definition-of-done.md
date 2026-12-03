@@ -1,0 +1,11 @@
+# Definition of Done
+- [ ] Samtliga funktionella krav och obligatoriska affärsregler uppfyllda.
+- [ ] Acceptanstester och automatiserade affärslogiktester passerar.
+- [ ] API skapat och verifierat; webbplatsen hämtar katalogen via API.
+- [ ] Nya och uppdaterade produkter verifierade utan ändring eller ombyggnad av frontend.
+- [ ] Seeddata bevarad; inga fabricerade värden.
+- [ ] Dator och mobil verifierade; valt designspråk följt.
+- [ ] Start-, API-konfigurations- och testinstruktioner dokumenterade.
+- [ ] Krav, implementation och tester spårbara.
+- [ ] Ingen funktionalitet utanför uppdraget.
+- [ ] Utvecklaren har granskat och godkänt leveransen.
