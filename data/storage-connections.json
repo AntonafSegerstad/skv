@@ -1,0 +1,14 @@
+{
+  "mb-asrock-b860-pro-rs": {
+    "source": "https://www.asrock.com/MB/Intel/B860%20Pro%20RS/index.asp#Specification",
+    "connections": [
+      { "name": "M2_1", "interface": "NVMe", "m2_sizes": ["2280"], "pcie_gen": 5, "available": true },
+      { "name": "M2_2", "interface": "NVMe", "m2_sizes": ["2230", "2242", "2260", "2280"], "pcie_gen": 4, "available": true },
+      { "name": "M2_3", "interface": "NVMe", "m2_sizes": ["2280"], "pcie_gen": 4, "available": true },
+      { "interface": "SATA", "available": true },
+      { "interface": "SATA", "available": true },
+      { "interface": "SATA", "available": true },
+      { "interface": "SATA", "available": true }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bygg din dator – Kretsverket</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+  <script type="module" src="/welcome.mjs"></script>
+</head>
+<body data-view="bygg">
+  <a class="skip" href="#main">Hoppa till innehållet</a>
+  <header class="masthead">
+    <div class="shell hero">
+      <div class="hero-copy">
+        <p class="brand">KRETSVERKET</p>
+        <h1 id="page-heading">Bygg din dator</h1>
+        <p class="hero-intro">Välj en del i varje kategori. Byggkontrollen uppdateras när du ändrar ett val.</p>
+        <button class="welcome-button" type="button" id="welcome-play" hidden>Spela Jingle Bells</button>
+        <audio id="welcome-audio" src="/jingle-bells.wav" preload="none"></audio>
+        <p id="welcome-status" role="status"></p>
+      </div>
+      <img class="workshop-image" src="/julverkstad.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+    </div>
+  </header>
+  <nav class="flow-navigation" aria-label="Huvudmeny">
+    <ul class="shell">
+      <li><a href="#bygg" data-view-link="bygg" aria-current="page">Bygg dator</a></li>
+      <li><a href="#varukorg" data-view-link="varukorg">Varukorg<span id="cart-count" hidden></span></a></li>
+      <li><a href="#konto" data-view-link="konto">Konto</a></li>
+      <li><a href="#leverans" data-view-link="leverans">Leverans</a></li>
+    </ul>
+  </nav>
+  <main id="main" class="shell" tabindex="-1">
+    <div class="workspace" id="bygg">
+      <section class="panel" aria-labelledby="catalog-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="catalog-heading" tabindex="-1">Komponenter</h2>
+            <p id="catalog-status" role="status">Hämtar katalogen …</p>
+          </div>
+          <button type="button" id="reload">Hämta katalogen igen</button>
+        </div>
+        <p id="compatibility-help">Inkompatibla alternativ spärras. Byt eller ta bort en del för att ändra vilka komponenter som går att välja.</p>
+        <div class="component-groups">
+          <section class="component-group" aria-labelledby="platform-heading">
+            <h3 id="platform-heading">Plattform</h3>
+            <div id="platform-pickers"></div>
+          </section>
+          <section class="component-group" aria-labelledby="performance-heading">
+            <h3 id="performance-heading">Grafik och lagring</h3>
+            <div id="performance-pickers"></div>
+          </section>
+          <section class="component-group" aria-labelledby="enclosure-heading">
+            <h3 id="enclosure-heading">Ström och chassi</h3>
+            <div id="enclosure-pickers"></div>
+          </section>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="build-heading">
+        <div class="panel-header"><h2 id="build-heading">Ditt bygge</h2></div>
+        <div class="screen" role="status" aria-atomic="true">
+          <p id="progress">0 av 7 kategorier valda</p>
+          <h3 id="build-status">Ofullständigt bygge</h3>
+          <ul id="issues" hidden></ul>
+        </div>
+        <ul id="build" class="build-list"></ul>
+        <div class="finish">
+          <p id="finish-help">Kompletta byggen utan bekräftade konflikter kan läggas i varukorgen.</p>
+          <button class="primary" type="button" id="finish" aria-describedby="finish-help" disabled>Lägg i varukorg</button>
+          <button type="button" id="cancel-edit" hidden>Avbryt redigering</button>
+          <p id="confirmation" role="status"></p>
+          <a href="#varukorg" data-view-link="varukorg" id="show-cart" class="flow-link" hidden>Visa varukorgen</a>
+        </div>
+      </section>
+    </div>
+    <section class="panel flow-panel" id="varukorg" aria-labelledby="cart-heading" hidden>
+        <div class="panel-header"><h2 id="cart-heading" tabindex="-1">Varukorg</h2></div>
+        <div class="shop-content">
+          <p id="cart-empty">Hämtar varukorgen …</p>
+          <ul id="cart-items" class="cart-items"></ul>
+          <p id="cart-status" role="status"></p>
+          <div class="shop-actions">
+            <a href="#bygg" data-view-link="bygg" class="flow-link">Till datorbyggaren</a>
+            <a href="#leverans" data-view-link="leverans" class="flow-link" id="cart-delivery" hidden>Fortsätt till leverans</a>
+          </div>
+        </div>
+    </section>
+    <section class="panel flow-panel" id="konto" aria-labelledby="account-heading" hidden>
+        <div class="panel-header"><h2 id="account-heading" tabindex="-1">Mitt konto</h2></div>
+        <div class="shop-content">
+          <form id="account-form">
+            <label for="account-email">E-postadress</label>
+            <input id="account-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+            <label for="account-password">Lösenord</label>
+            <input id="account-password" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" aria-describedby="password-help" required>
+            <p id="password-help">Minst 12 tecken.</p>
+            <div class="shop-actions">
+              <button type="submit" value="login">Logga in</button>
+              <button type="submit" value="register">Skapa konto</button>
+            </div>
+          </form>
+          <div id="account-session" hidden>
+            <p id="account-name"></p>
+            <div class="shop-actions">
+              <a href="#leverans" data-view-link="leverans" class="flow-link">Hantera leveransadress</a>
+              <button type="button" id="logout">Logga ut</button>
+            </div>
+          </div>
+          <p id="account-status" role="status"></p>
+        </div>
+    </section>
+    <section class="panel flow-panel" id="leverans" aria-labelledby="delivery-heading" hidden>
+      <div class="panel-header"><h2 id="delivery-heading" tabindex="-1">Leverans på julafton</h2></div>
+      <div class="shop-content">
+        <div id="delivery-sign-in">
+          <p>Logga in för att spara en adress och boka leverans.</p>
+          <a href="#konto" data-view-link="konto" class="flow-link">Logga in eller skapa konto</a>
+        </div>
+        <p id="booking-result" role="status" tabindex="-1"></p>
+        <form id="delivery-form" hidden>
+          <p id="delivery-date"></p>
+          <fieldset>
+            <legend>Leveransadress i Sverige</legend>
+            <label for="address-name">Mottagarens namn</label>
+            <input id="address-name" name="name" autocomplete="shipping name" maxlength="120" required>
+            <label for="address-street">Gatuadress</label>
+            <input id="address-street" name="street" autocomplete="shipping address-line1" maxlength="120" required>
+            <label for="address-postcode">Postnummer</label>
+            <input id="address-postcode" name="postcode" autocomplete="shipping postal-code" inputmode="numeric" pattern="[0-9]{3} ?[0-9]{2}" maxlength="6" required>
+            <label for="address-city">Ort</label>
+            <input id="address-city" name="city" autocomplete="shipping address-level2" maxlength="120" required>
+            <button type="submit" value="save-address" formnovalidate>Spara adress på kontot</button>
+          </fieldset>
+          <label for="delivery-slot">Leveranstid</label>
+          <select id="delivery-slot" name="slot" aria-describedby="delivery-slot-help" required></select>
+          <p id="delivery-slot-help"></p>
+          <button type="submit" id="review-booking" value="review">Granska bokning</button>
+        </form>
+        <section id="review" aria-labelledby="review-heading" hidden>
+          <h3 id="review-heading" tabindex="-1">Granska leveransbokningen</h3>
+          <div id="review-summary"></div>
+          <div class="shop-actions">
+            <button type="button" class="primary" id="confirm-booking">Bekräfta leveransbokning</button>
+            <button type="button" id="edit-booking">Ändra leveransuppgifterna</button>
+          </div>
+        </section>
+        <p id="delivery-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <p>Katalogkälla: <a href="https://techfuelhq.com/tools/pc-builder/">TechFuelHQ PC Builder Parts Dataset</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Katalogen har kompletterats med verifierade anslutningsuppgifter.</p>
+  </footer>
+</body>
+</html>
