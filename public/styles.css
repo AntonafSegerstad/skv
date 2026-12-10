@@ -366,3 +366,9 @@ button.fun:hover { background: linear-gradient(135deg, #6a1fd6, #9c0e26); box-sh
 }
 .hero-toggle:hover { background: #ff2bd6; color: #0a0320; border-color: #ff2bd6; box-shadow: 0 0 14px rgba(255, 43, 214, 0.8); }
 .hero-toggle:focus-visible { outline-color: #ffe600; }
+.santa-note {
+  align-self: stretch; max-width: none; margin: 0 -1rem; padding: 0.75rem 1rem;
+  background: rgba(20, 12, 6, 0.88); color: #fff7e6; text-align: center;
+  font-size: 1.1rem; font-weight: 800; letter-spacing: 0.01em;
+  border-top: 2px solid #f6d58a;
+}

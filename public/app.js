@@ -1565,7 +1565,8 @@
         width: '230',
         height: '261',
         class: 'santa-img',
-      })
+      }),
+      h('p', { class: 'santa-note' }, 'Din ”nya” dator är på väg. Pengar har dragits från ditt bankkonto.')
     );
   }
 
