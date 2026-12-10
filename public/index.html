@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kretsverket – bygg din dator</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/bygg"><span aria-hidden="true" class="brand-mark">🎄</span> Kretsverket</a>
+      <nav aria-label="Huvudmeny">
+        <ul class="nav-list">
+          <li><a href="#/bygg" data-nav="bygg">Bygg dator</a></li>
+          <li><a href="#/varukorg" data-nav="varukorg">Varukorg <span id="cart-count" class="badge">0</span></a></li>
+          <li><a href="#/bestallningar" data-nav="bestallningar">Mina beställningar</a></li>
+          <li><a href="#/konto" data-nav="konto" id="account-link">Logga in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <main id="main" tabindex="-1" class="wrap">
+    <noscript><p>Webbplatsen behöver JavaScript för att fungera.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Kretsverket – vi bygger, monterar och levererar. Tomten kör alla leveranser med släde.</p>
+      <p>Priserna är fiktiva inköpspriser i SEK exklusive moms. Ingen betalning sker.</p>
+      <p id="attribution"></p>
+    </div>
+  </footer>
+</body>
+</html>

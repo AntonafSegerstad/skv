@@ -1,0 +1,14 @@
+{
+  "name": "kretsverket",
+  "version": "1.0.0",
+  "description": "Kretsverket – bygg, montera och leverera datorer. Webbplats och katalog-API.",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-concurrency=1"
+  }
+}
