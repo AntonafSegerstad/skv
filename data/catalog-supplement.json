@@ -1,0 +1,125 @@
+{
+  "_info": "Komplettering till Katalog.txt (D-14). Slås ihop av API:t; fält som redan finns i datakällan har företräde. Kontrollerat online 2026-12-10 mot tillverkarnas specifikationer.",
+  "cpu": {
+    "cpu-r5-9600x": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/content/dam/amd/en/documents/corporate/events/ryzen-9000-series-qrg-competitive.pdf"
+    },
+    "cpu-r7-9700x": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/content/dam/amd/en/documents/corporate/events/ryzen-9000-series-qrg-competitive.pdf"
+    },
+    "cpu-r7-9800x3d": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/content/dam/amd/en/documents/corporate/events/ryzen-9000-series-qrg-competitive.pdf"
+    },
+    "cpu-r9-9900x": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/content/dam/amd/en/documents/corporate/events/ryzen-9000-series-qrg-competitive.pdf"
+    },
+    "cpu-i5-14600k": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://ark.intel.com/content/www/us/en/ark/products/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz.html"
+    },
+    "cpu-cu7-265k": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.intel.com/content/www/us/en/ark/products/series/241071/intel-core-ultra-processors-series-2.html"
+    },
+    "amd-ryzen-9-9950x3d2-dual-edition": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://shop-us-en.amd.com/amd-ryzen-9-9950x3d2-dual-edition-processor/"
+    },
+    "amd-ryzen-9-9950x3d": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/content/dam/amd/en/documents/corporate/events/ryzen-9000-series-qrg-competitive.pdf"
+    },
+    "amd-ryzen-9-9950x": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/content/dam/amd/en/documents/corporate/events/ryzen-9000-series-qrg-competitive.pdf"
+    },
+    "amd-ryzen-9-9900x3d": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/content/dam/amd/en/documents/corporate/events/ryzen-9000-series-qrg-competitive.pdf"
+    },
+    "amd-ryzen-7-9850x3d": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/content/dam/amd/en/documents/corporate/events/ryzen-9000-series-qrg-competitive.pdf"
+    },
+    "cpu-intel-core-ultra-9-285k": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.intel.com/content/www/us/en/ark/products/series/241071/intel-core-ultra-processors-series-2.html"
+    },
+    "cpu-intel-core-ultra-7-265kf": {
+      "integrated_graphics": false,
+      "integrated_graphics_source": "https://www.intel.com/content/www/us/en/ark/products/series/241071/intel-core-ultra-processors-series-2.html"
+    },
+    "cpu-intel-core-ultra-5-245kf": {
+      "integrated_graphics": false,
+      "integrated_graphics_source": "https://www.intel.com/content/www/us/en/ark/products/series/241071/intel-core-ultra-processors-series-2.html"
+    },
+    "cpu-intel-core-ultra-5-225f": {
+      "integrated_graphics": false,
+      "integrated_graphics_source": "https://www.intel.com/content/www/us/en/ark/products/series/241071/intel-core-ultra-processors-series-2.html"
+    },
+    "cpu-intel-core-ultra-5-225": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.intel.com/content/www/us/en/ark/products/series/241071/intel-core-ultra-processors-series-2.html"
+    },
+    "cpu-intel-core-i7-14700k": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://cdrdv2-public.intel.com/841923/Intel-Core-Desktop-Boxed-Processors-Comparison-Chart.pdf"
+    },
+    "cpu-intel-core-i7-14700kf": {
+      "integrated_graphics": false,
+      "integrated_graphics_source": "https://www.intel.com/content/www/us/en/support/articles/000006778/processors.html"
+    },
+    "cpu-intel-core-i9-14900k": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://cdrdv2-public.intel.com/841923/Intel-Core-Desktop-Boxed-Processors-Comparison-Chart.pdf"
+    },
+    "cpu-intel-core-i9-14900kf": {
+      "integrated_graphics": false,
+      "integrated_graphics_source": "https://www.intel.com/content/www/us/en/support/articles/000006778/processors.html"
+    },
+    "amd-ryzen-9-7950x3d": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+    },
+    "amd-ryzen-9-7950x": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+    },
+    "amd-ryzen-9-7900x": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+    },
+    "amd-ryzen-9-7900": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+    },
+    "amd-ryzen-7-7800x3d": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+    },
+    "amd-ryzen-7-7700x": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+    },
+    "amd-ryzen-5-7600x": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+    },
+    "amd-ryzen-5-7600": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800x3d.html"
+    },
+    "amd-ryzen-7-8700g": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series.html"
+    },
+    "amd-ryzen-5-8600g": {
+      "integrated_graphics": true,
+      "integrated_graphics_source": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series.html"
+    }
+  }
+}

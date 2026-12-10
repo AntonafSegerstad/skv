@@ -1,0 +1,8 @@
+node_modules/
+data/catalog-store.json
+test-results/
+playwright-report/
+.idea/workspace.xml
+data/kretsverket.db
+data/kretsverket.db-*
+.idea/

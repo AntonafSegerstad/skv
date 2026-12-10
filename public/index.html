@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bygg din dator – Kretsverket</title>
+  <meta name="description" content="Välj komponenter, se direkt vad som passar ihop och lägg ditt datorbygge i varukorgen.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#produkter">Hoppa till produkterna</a>
+  <a class="skip-link" href="#bygge">Hoppa till ditt bygge</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="logo" href="/" aria-label="Kretsverket, startsida">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="24" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="11" y="11" width="10" height="10" rx="1.5" fill="currentColor"/><path d="M11 1v4M16 1v4M21 1v4M11 27v4M16 27v4M21 27v4M1 11h4M1 16h4M1 21h4M27 11h4M27 16h4M27 21h4" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Kretsverket</span>
+      </a>
+      <p class="tagline"><span class="season">God jul!</span> Bygg din dator – vi kontrollerar att delarna passar</p>
+      <a href="#konto" id="account-link" class="account-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="account-link-text">Logga in</span>
+      </a>
+      <button type="button" id="cart-button" class="cart-button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.5" fill="currentColor"/><circle cx="17" cy="20.5" r="1.5" fill="currentColor"/></svg>
+        <span>Varukorg</span>
+        <span class="cart-count" id="cart-count">0</span>
+        <span class="visually-hidden" id="cart-count-label">byggen</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="xmas-banner">
+    <div class="wrap xmas-banner-inner">
+      <p><span aria-hidden="true">🎄</span> <strong>God jul från Kretsverket!</strong> Letar du julklapp? Våra färdiga byggen är kontrollerade och klara att slå in.</p>
+      <button type="button" class="btn btn-xmas btn-small" data-action="category" data-category="presets" data-focus-heading="1">Visa färdiga byggen</button>
+    </div>
+  </div>
+
+  <div id="builder-view">
+  <div class="wrap layout">
+    <nav class="catnav" aria-labelledby="catnav-heading">
+      <h2 id="catnav-heading" class="catnav-heading">Kategorier</h2>
+      <ul id="category-list" class="category-list"></ul>
+    </nav>
+
+    <main id="produkter" class="products" tabindex="-1">
+      <div class="products-head">
+        <div>
+          <h1 id="category-heading" tabindex="-1">Laddar katalogen…</h1>
+          <p id="category-info" class="muted"></p>
+        </div>
+      </div>
+      <div id="catalog-message"></div>
+      <ul id="product-list" class="product-grid" aria-labelledby="category-heading"></ul>
+    </main>
+
+    <aside id="bygge" class="build" aria-labelledby="build-heading" tabindex="-1">
+      <h2 id="build-heading" tabindex="-1">Ditt bygge</h2>
+      <div id="build-status" class="build-status"></div>
+      <ol id="build-list" class="build-list"></ol>
+      <section class="checks" aria-labelledby="checks-heading">
+        <h3 id="checks-heading">Kompatibilitetskontroll</h3>
+        <ul id="check-list" class="check-list"></ul>
+      </section>
+      <div class="build-total">
+        <span>Totalt</span>
+        <strong id="build-total">0 kr</strong>
+      </div>
+      <p class="muted small">Priser inklusive 25&nbsp;% moms.</p>
+      <button type="button" id="add-to-cart" class="btn btn-primary btn-block" aria-describedby="cart-reasons">Lägg i varukorg</button>
+      <div id="cart-reasons" class="cart-reasons"></div>
+    </aside>
+  </div>
+
+  </div>
+
+  <main id="konto" class="wrap account-view" tabindex="-1" hidden aria-labelledby="account-heading"></main>
+  <main id="kassa" class="wrap account-view checkout-view" tabindex="-1" hidden aria-labelledby="checkout-heading"></main>
+
+  <div class="mobile-bar" id="mobile-bar">
+    <span id="mobile-status" class="mobile-status"></span>
+    <a href="#bygge" class="btn btn-primary btn-small">Visa bygget</a>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <svg class="footer-trees" viewBox="0 0 240 40" aria-hidden="true" focusable="false"><g fill="#1f6b45"><path d="M20 4 32 22h-6l9 14H5l9-14H8z"/><path d="M70 10 80 25h-5l7 11H58l7-11h-5z"/><path d="M120 2 134 23h-7l10 15H103l10-15h-7z"/><path d="M170 10 180 25h-5l7 11h-24l7-11h-5z"/><path d="M220 4 232 22h-6l9 14h-30l9-14h-6z"/></g><g fill="#c9a227"><circle cx="20" cy="4" r="2.4"/><circle cx="120" cy="2" r="2.6"/><circle cx="220" cy="4" r="2.4"/></g><g fill="#b3261e"><circle cx="16" cy="24" r="1.6"/><circle cx="125" cy="28" r="1.7"/><circle cx="74" cy="30" r="1.4"/><circle cx="226" cy="26" r="1.6"/><circle cx="166" cy="31" r="1.4"/></g></svg>
+      <p class="season-greeting"><span aria-hidden="true">❄ </span>God jul och gott nytt år önskar vi på Kretsverket!</p>
+      <p id="attribution">Komponentdata: TechFuelHQ PC Builder Parts Dataset (CC BY 4.0).</p>
+      <p class="muted small">Kontrollerna gäller sockel, chipset, minnestyp, strömförsörjning, moderkortsformat, grafikkortslängd och lagringsanslutning. Kylare, BIOS och andra fysiska mått kontrolleras inte.</p>
+    </div>
+  </footer>
+
+  <div id="live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title">
+    <div class="dialog-head">
+      <h2 id="cart-title">Varukorg</h2>
+      <button type="button" class="btn btn-ghost" id="cart-close">Stäng</button>
+    </div>
+    <div id="cart-content"></div>
+    <div id="checkout" class="checkout"></div>
+    <p class="muted small">Betalning, montering och leverans ingår inte i den här etappen.</p>
+  </dialog>
+</body>
+</html>

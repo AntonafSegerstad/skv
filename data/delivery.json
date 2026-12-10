@@ -1,0 +1,16 @@
+{
+  "_info": "Leveransregler för steg 3 (D-20–D-24). Ändras utan kodändring. Tider är svensk vintertid (UTC+01:00).",
+  "utcOffset": "+01:00",
+  "deliveryMonthDay": "12-24",
+  "orderDeadline": { "monthDay": "12-22", "time": "23:59" },
+  "assemblyStartsMonthDay": "12-23",
+  "windows": [["08:00", "10:00"], ["10:00", "12:00"], ["12:00", "14:00"], ["14:00", "15:00"], ["16:00", "18:00"], ["18:00", "20:00"]],
+  "blackouts": [{ "from": "15:00", "to": "16:00", "reason": "Kalle Anka och hans vänner önskar God Jul" }],
+  "sleighs": 1,
+  "maxComputersPerTrip": 6,
+  "travelMinutesPerStop": 20,
+  "minutesPerStop": 10,
+  "assembly": { "always": true, "priceKr": 0 },
+  "giftWrap": { "always": true, "priceKr": 0 },
+  "invoice": { "paymentTermsDays": 14, "vatRate": 0.25 }
+}

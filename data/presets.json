@@ -1,0 +1,95 @@
+{
+  "presets": [
+    {
+      "id": "preset-kontor-studier",
+      "name": "Kontor & studier",
+      "description": "Tyst och prisvärd dator för skola, kontor och lättare spel. Processorns inbyggda grafik räcker – inget grafikkort behövs.",
+      "selection": {
+        "cpu": "amd-ryzen-5-8600g",
+        "motherboard": "mb-asrock-a620am-x",
+        "ram": [
+          "ram-ddr5-32gb-6000"
+        ],
+        "storage": [
+          "wd-black-sn7100-1tb"
+        ],
+        "psu": "psu-750w-gold",
+        "case": "case-cooler-master-q300l"
+      }
+    },
+    {
+      "id": "preset-budget-1080p",
+      "name": "Budget – 1080p-spel",
+      "description": "Prisvärd dator för spel i 1080p, skola och vardag. Effektsnål och tyst.",
+      "selection": {
+        "cpu": "cpu-intel-core-ultra-5-225",
+        "motherboard": "mb-asrock-b860m-x-gen5-wifi",
+        "ram": [
+          "ram-ddr5-32gb-6000"
+        ],
+        "storage": [
+          "wd-black-sn7100-1tb"
+        ],
+        "gpu": "gpu-nvidia-asus-dual-rtx5060-o8g",
+        "psu": "psu-750w-gold",
+        "case": "case-cooler-master-q300l"
+      }
+    },
+    {
+      "id": "preset-gaming-1440p",
+      "name": "Gaming – 1440p",
+      "description": "Vår mest populära spel-dator: snabb spelprocessor och kraftigt grafikkort för höga inställningar i 1440p.",
+      "selection": {
+        "cpu": "amd-ryzen-7-7800x3d",
+        "motherboard": "mb-asus-tuf-gaming-b850-plus-wifi",
+        "ram": [
+          "ram-ddr5-32gb-6000"
+        ],
+        "storage": [
+          "ssd-sn850x-2tb"
+        ],
+        "gpu": "gpu-rtx-5070-ti-16gb",
+        "psu": "psu-850w-gold",
+        "case": "case-nzxt-h5-flow-2024"
+      }
+    },
+    {
+      "id": "preset-kompakt-itx",
+      "name": "Kompakt – liten men kapabel",
+      "description": "Mini-ITX i ett litet chassi som får plats på skrivbordet eller under tv:n.",
+      "selection": {
+        "cpu": "cpu-r7-9700x",
+        "motherboard": "mb-asus-rog-strix-b850-i-gaming-wifi",
+        "ram": [
+          "ram-ddr5-32gb-6000"
+        ],
+        "storage": [
+          "ssd-sn850x-2tb"
+        ],
+        "gpu": "gpu-nvidia-asus-dual-rtx5060ti-o8g",
+        "psu": "psu-lianli-sp750-v2-gold",
+        "case": "case-cooler-master-nr200"
+      }
+    },
+    {
+      "id": "preset-kraftpaket-4k",
+      "name": "Kraftpaket – 4K och kreativt arbete",
+      "description": "För 4K-spel, videoredigering och 3D: 16 kärnor, 128 GB minne och två snabba diskar.",
+      "selection": {
+        "cpu": "amd-ryzen-9-9950x3d",
+        "motherboard": "mb-x870e-hero",
+        "ram": [
+          "ram-ddr5-64gb-6000",
+          "ram-ddr5-64gb-6000"
+        ],
+        "storage": [
+          "ssd-t705-2tb",
+          "samsung-990-pro-4tb"
+        ],
+        "gpu": "gpu-rtx-5080-fe",
+        "psu": "psu-1000w-plat",
+        "case": "case-o11-d-evo"
+      }
+    }
+  ]
+}
