@@ -382,3 +382,15 @@ body {
 
 .track-result { margin-top: 1rem; }
 .track-result:focus { outline: none; box-shadow: var(--focus); border-radius: 8px; }
+
+/* ---------- Antalsväljare för RAM och lagring (D-12) ---------- */
+.qty { display: inline-flex; align-items: stretch; border: 1px solid #8a919c; border-radius: 999px; background: #fff; overflow: hidden; }
+.qty-btn { min-width: 44px; min-height: 44px; border: none; background: transparent; color: var(--accent); font: inherit; font-size: 1.35rem; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.qty-btn:hover:not(:disabled) { background: var(--accent-soft); }
+.qty-btn:focus-visible { box-shadow: inset 0 0 0 3px var(--accent); border-radius: 999px; }
+.qty-btn:disabled { color: #8a919c; cursor: not-allowed; background: #f1f2f4; }
+.qty-value { min-width: 3.6rem; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; border-left: 1px solid var(--border); border-right: 1px solid var(--border); padding: 0 .4rem; }
+.qty-slot .qty-btn { min-width: 36px; min-height: 36px; font-size: 1.15rem; }
+.qty-slot .qty-value { min-width: 3rem; font-size: .9rem; }
+.slot-row-multi { flex-direction: column; align-items: stretch; gap: .35rem; }
+.slot-row-bottom { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }

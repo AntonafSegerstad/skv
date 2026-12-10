@@ -286,19 +286,19 @@ test('D-13: färdigt bygge kan anpassas – ersätter bygget efter bekräftelse'
   page.once('dialog', (d) => d.accept());
   await page.getByRole('button', { name: 'Anpassa Kraftpaket – 4K och kreativt arbete' }).click();
   await expect(page.locator('#build-status')).toContainText('Klart!');
-  await expect(slotOf(page, 'ram')).toContainText('2 × ');
+  await expect(slotOf(page, 'ram').locator('.qty-value')).toHaveText('2 st');
   await expect(page.locator('#build-list')).not.toContainText(nameOf('cpu', 'cpu-r5-9600x'));
 });
 
 test('D-12: flera minnen kan läggas till tills minnesplatserna är fulla', async ({ page }) => {
   await choose(page, 'motherboard', 'mb-b850-edge'); // 4 minnesplatser
   await choose(page, 'ram', 'ram-ddr5-32gb-6000');
-  await page.getByRole('button', { name: `Lägg till en till ${nameOf('ram', 'ram-ddr5-32gb-6000')}` }).click();
-  await expect(slotOf(page, 'ram')).toContainText('2 × ');
+  await page.locator('#product-list').getByRole('button', { name: `Lägg till en till ${nameOf('ram', 'ram-ddr5-32gb-6000')}` }).click();
+  await expect(slotOf(page, 'ram').locator('.qty-value')).toHaveText('2 st');
   await expect(check(page, 'Minnesplatser')).toContainText('4 av 4');
   await expectBlocked(page, 'ram', 'ram-ddr5-64gb-6000', /minnesplatser/);
   await page.getByRole('button', { name: `Ta bort en ${nameOf('ram', 'ram-ddr5-32gb-6000')}` }).first().click();
-  await expect(slotOf(page, 'ram')).not.toContainText('2 × ');
+  await expect(slotOf(page, 'ram').locator('.qty-value')).toHaveText('1 st');
 });
 
 test('D-12: flera lagringsenheter i ett komplett bygge', async ({ page }) => {
@@ -318,4 +318,32 @@ test('D-14: bygge utan grafikkort med inbyggd grafik kan köpas', async ({ page 
 
 test('knappen "Hämta katalogen igen" finns inte', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Hämta katalogen igen' })).toHaveCount(0);
+});
+
+test('Byte av kategori tar kunden högst upp på sidan', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openCategory(page, 'cpu');
+  // Från menyn efter att ha rullat ner i listan
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
+  await openCategory(page, 'gpu');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Grafikkort');
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  // Från byggpanelen ("Välj …" längst ner)
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await slotOf(page, 'case').getByRole('button', { name: 'Välj chassi' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chassin');
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test('D-12: antalsväljaren i byggpanelen ändrar antal och spärrar plus när platserna är fulla', async ({ page }) => {
+  await choose(page, 'motherboard', 'mb-asrock-a620am-x'); // 2 minnesplatser
+  await choose(page, 'ram', 'ram-ddr5-32gb-6000'); // 2 stickor → fullt
+  const slot = slotOf(page, 'ram');
+  await expect(slot.locator('.qty-value')).toHaveText('1 st');
+  await expect(slot.getByRole('button', { name: /^Lägg till en till .*går inte: minnesplatser/ })).toBeDisabled();
+  await slot.getByRole('button', { name: /^Ta bort en / }).click();
+  await expect(slotOf(page, 'ram')).toContainText('Saknas');
+  await expect(slotOf(page, 'ram').getByRole('button', { name: /Lägg till minne/ })).toBeFocused();
 });

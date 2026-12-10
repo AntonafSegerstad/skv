@@ -140,3 +140,17 @@ test('D-25: inkompatibla delar sorteras sist, övriga behåller katalogens ordni
   // utan val: ingen ändring
   assert.deepEqual(sortByCompatibility(cat.categories.motherboard, {}, cat, 'motherboard').map((x) => x.product.id), cat.categories.motherboard.map((p) => p.id));
 });
+
+test('D-25: del som redan finns i bygget (flerkategori) sorteras inte bland inkompatibla även när fler inte får plats', async () => {
+  const { sortByCompatibility } = await import('../../shared/build.js');
+  const mb2 = { ...f.mbAM5, id: 't-mb-2slots', ram_slots: 2 };
+  const ram64 = { ...f.ramDDR5, id: 't-ram-64', capacity_gb: 64, kit: '2x32GB' };
+  const cat = f.makeCatalog({ motherboard: [mb2], ram: [ram64] });
+  const sel = { motherboard: mb2.id, ram: [f.ramDDR5.id] }; // 2 av 2 platser används
+  const rows = sortByCompatibility(cat.categories.ram, sel, cat, 'ram');
+  const own = rows.find((r) => r.product.id === f.ramDDR5.id);
+  assert.equal(own.blocked, false, 'redan vald del räknas inte som inkompatibel');
+  assert.equal(own.full, true, 'men fler får inte plats');
+  assert.equal(rows[0].product.id, f.ramDDR5.id);
+  assert.equal(rows.find((r) => r.product.id === ram64.id).blocked, true);
+});

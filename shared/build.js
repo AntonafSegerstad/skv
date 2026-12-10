@@ -142,8 +142,10 @@ export function sortByCompatibility(products, selection, catalog, category) {
   const sel = sanitizeSelection(selection);
   const rows = products.map((product, index) => {
     const preview = previewPart(sel, catalog, category, product);
-    const selectedSingle = !isMulti(category) && sel[category] === product.id;
-    return { product, preview, blocked: !selectedSingle && preview.conflicts.length > 0, index };
+    const inBuild = countSelected(sel, category, product.id) > 0;
+    const conflict = preview.conflicts.length > 0;
+    // Delar som redan finns i bygget är aldrig "inkompatibla" – för flerkategorier betyder konflikt bara att fler inte får plats
+    return { product, preview, blocked: !inBuild && conflict, full: inBuild && isMulti(category) && conflict, index };
   });
   return rows.sort((x, y) => Number(x.blocked) - Number(y.blocked) || x.index - y.index).map(({ index, ...r }) => r);
 }

@@ -225,6 +225,22 @@ function renderPresets() {
   }).join('');
 }
 
+/**
+ * D-12: antalsväljare (− antal +) för RAM och lagring. where = 'card' eller 'slot' så att fokus stannar där kunden klickade.
+ * Plus är spärrat när delen inte får plats (t.ex. inga lediga minnesplatser); orsaken visas i text på kortet.
+ */
+function stepperHtml(category, p, count, { canAdd, where, reason = '' }) {
+  const name = esc(productName(p));
+  const id = esc(p.id);
+  return `<div class="qty qty-${where}" role="group" aria-label="Antal av ${name}">
+    <button type="button" class="qty-btn" data-action="remove" data-category="${category}" data-id="${id}" data-focus="${where}-remove-${id}">
+      <span aria-hidden="true">−</span><span class="visually-hidden">Ta bort en ${name}</span></button>
+    <span class="qty-value">${count} st</span>
+    <button type="button" class="qty-btn" ${canAdd ? `data-action="select" data-category="${category}" data-id="${id}" data-focus="${where}-add-${id}"` : 'disabled'}>
+      <span aria-hidden="true">+</span><span class="visually-hidden">Lägg till en till ${name}${canAdd ? '' : ` (går inte: ${esc(reason)})`}</span></button>
+  </div>`;
+}
+
 function productCard(category, p, i) {
   const multi = isMulti(category);
   const count = countSelected(state.selection, category, p.id);
@@ -248,10 +264,12 @@ function productCard(category, p, i) {
   if (blocked) {
     const others = [...new Set(pv.conflicts.flatMap((c) => c.categories).filter((k) => k !== category))].map((k) => categoryLabel(k).toLowerCase());
     const why = pv.conflicts.map((c) => c.label.toLowerCase()).join(', ');
-    tag = `<p class="tag tag-bad"><span class="icon" aria-hidden="true">✕</span><span>${others.length ? `Passar inte med vald ${esc(others.join(' och '))}` : 'Passar inte i bygget'} (${esc(why)}).${selected ? '' : ' Byt eller ta bort den delen först om du vill välja denna.'}</span></p>`;
+    tag = selected && multi
+      ? `<p class="tag tag-warn"><span class="icon" aria-hidden="true">!</span><span>Inga fler får plats (${esc(why)}).</span></p>`
+      : `<p class="tag tag-bad"><span class="icon" aria-hidden="true">✕</span><span>${others.length ? `Passar inte med vald ${esc(others.join(' och '))}` : 'Passar inte i bygget'} (${esc(why)}). Byt eller ta bort den delen först om du vill välja denna.</span></p>`;
   }
   if (selected) {
-    tag = `<p class="tag tag-info"><span class="icon" aria-hidden="true">✓</span><span>${multi ? `I ditt bygge: ${count} st` : 'Vald i ditt bygge'}</span></p>${blocked ? tag : ''}`;
+    tag = `<p class="tag tag-info"><span class="icon" aria-hidden="true">✓</span><span>${multi ? 'I ditt bygge' : 'Vald i ditt bygge'}</span></p>${blocked ? tag : ''}`;
   } else if (!blocked) {
     if (pv.unknowns.length) tag = `<p class="tag tag-warn"><span class="icon" aria-hidden="true">?</span><span>Kan inte bedömas: ${esc(pv.unknowns.map((c) => c.label.toLowerCase()).join(', '))}</span></p>`;
     else if (pv.checked) tag = '<p class="tag tag-ok"><span class="icon" aria-hidden="true">✓</span><span>Passar med dina val</span></p>';
@@ -260,11 +278,10 @@ function productCard(category, p, i) {
   const hidden = `<span class="visually-hidden"> ${esc(name)}</span>`;
   let buttons;
   if (multi) {
-    const add = blocked
-      ? `<button type="button" class="btn btn-primary" disabled>Passar inte${hidden}</button>`
-      : `<button type="button" class="btn btn-primary" data-action="select" data-category="${category}" data-id="${esc(p.id)}" data-focus="select-${esc(p.id)}">${selected ? 'Lägg till en till' : 'Lägg till'}${hidden}</button>`;
-    const rem = selected ? `<button type="button" class="btn btn-secondary" data-action="remove" data-category="${category}" data-id="${esc(p.id)}" data-focus="remove-${esc(p.id)}">Ta bort en${hidden}</button>` : '';
-    buttons = `<span class="card-actions">${rem}${add}</span>`;
+    const reason = pv.conflicts.map((c) => c.label.toLowerCase()).join(', ');
+    if (selected) buttons = stepperHtml(category, p, count, { canAdd: !blocked, where: 'card', reason });
+    else if (blocked) buttons = `<button type="button" class="btn btn-primary" disabled>Passar inte${hidden}</button>`;
+    else buttons = `<button type="button" class="btn btn-primary" data-action="select" data-category="${category}" data-id="${esc(p.id)}" data-focus="select-${esc(p.id)}">Lägg till${hidden}</button>`;
   } else if (selected) {
     buttons = `<button type="button" class="btn btn-secondary" data-action="remove" data-category="${category}" data-focus="remove-${esc(p.id)}">Ta bort${hidden}<span class="visually-hidden"> ur bygget</span></button>`;
   } else if (blocked) {
@@ -293,10 +310,15 @@ function slotHtml(c, ev) {
   if (list.length) {
     const rows = groupParts({ [c.key]: list });
     const conflict = list.some((p) => ev.conflictPartIds.has(p.id));
-    const rowsHtml = rows.map((r) => `<span class="slot-row">
-        <span class="slot-name">${r.qty > 1 ? `${r.qty} × ` : ''}${esc(r.name)}</span>${priceHtml(r.priceKr, 'slot-price')}
-        ${c.multi ? `<button type="button" class="btn btn-danger-ghost btn-small" data-action="remove" data-category="${c.key}" data-id="${esc(r.id)}" data-focus="slot-${c.key}">Ta bort en<span class="visually-hidden"> ${esc(r.name)}</span></button>` : ''}
-      </span>`).join('');
+    const rowsHtml = rows.map((r) => {
+      if (!c.multi) return `<span class="slot-row"><span class="slot-name">${esc(r.name)}</span>${priceHtml(r.priceKr, 'slot-price')}</span>`;
+      const product = list.find((p) => p.id === r.id);
+      const pv = previewPart(state.selection, state.catalog, c.key, product);
+      return `<span class="slot-row slot-row-multi">
+        <span class="slot-name">${esc(r.name)}</span>
+        <span class="slot-row-bottom">${stepperHtml(c.key, product, r.qty, { canAdd: pv.conflicts.length === 0, where: 'slot', reason: pv.conflicts.map((x) => x.label.toLowerCase()).join(', ') })}${priceHtml(r.priceKr, 'slot-price')}</span>
+      </span>`;
+    }).join('');
     return `<li class="slot${conflict ? ' is-conflict' : ''}">
       <span class="slot-cat">${esc(c.label)}</span>
       ${rowsHtml}${unknownTags}
@@ -447,13 +469,13 @@ function setCategory(key, { focusHeading = false } = {}) {
   state.active = key;
   persist();
   render();
-  if (focusHeading) {
-    $('category-heading').focus();
-    $('produkter').scrollIntoView({ block: 'start' });
-  }
+  // Ny kategori börjar alltid högst upp på sidan. Fokus flyttas till rubriken när man kommer från byggpanelen,
+  // annars stannar det på menyknappen så att tangentbordsanvändare kan fortsätta i menyn.
+  if (focusHeading) $('category-heading').focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
 }
 
-function choose(category, id) {
+function choose(category, id, focusKey) {
   const p = state.catalog?.categories[category].find((x) => x.id === id);
   const replaced = !isMulti(category) && state.selection[category] && state.selection[category] !== id;
   const res = trySelectPart(state.selection, state.catalog, category, id);
@@ -465,7 +487,8 @@ function choose(category, id) {
   state.selection = res.selection;
   state.cartError = null;
   persist();
-  render({ focus: isMulti(category) ? `select-${id}` : `remove-${id}` });
+  render();
+  [focusKey, `card-add-${id}`, `remove-${id}`, `select-${id}`].filter(Boolean).some((k) => restoreFocus(k));
   const what = isMulti(category) ? `har lagts till (${countSelected(state.selection, category, id)} st)` : replaced ? 'har ersatt tidigare val' : 'är vald';
   announceChange(`${categoryLabel(category)}: ${p ? productName(p) : id} ${what}.`);
 }
@@ -478,7 +501,10 @@ function remove(category, id, focusKey) {
   persist();
   render();
   // Knappen kan ha bytts ut (t.ex. "Ta bort" → "Välj"): prova i tur och ordning
-  const candidates = [focusKey, p && `remove-${p.id}`, p && `select-${p.id}`, 'build-heading'].filter(Boolean);
+  // Fokus stannar där kunden klickade: i byggpanelen → panelens knapp för kategorin, på kortet → kortets knapp
+  const candidates = (focusKey?.startsWith('slot-')
+    ? [focusKey, `slot-${category}`, 'build-heading']
+    : [focusKey, p && `card-remove-${p.id}`, p && `remove-${p.id}`, p && `select-${p.id}`, `slot-${category}`, 'build-heading']).filter(Boolean);
   candidates.some((k) => restoreFocus(k));
   const left = isMulti(category) && p ? countSelected(state.selection, category, p.id) : 0;
   announceChange(`${categoryLabel(category)}${p ? `: ${productName(p)}` : ''} ${isMulti(category) ? `– en borttagen (${left} kvar)` : 'är borttagen'}.`);
@@ -543,7 +569,7 @@ document.addEventListener('click', (e) => {
   if (!el) return;
   const { action, category, id } = el.dataset;
   if (action === 'category') setCategory(category, { focusHeading: Boolean(el.dataset.focusHeading) });
-  else if (action === 'select') choose(category, id);
+  else if (action === 'select') choose(category, id, el.dataset.focus);
   else if (action === 'remove') remove(category, id, el.dataset.focus);
   else if (action === 'reload') loadCatalog().then(() => $('category-heading').focus());
   else if (action === 'reload-presets') loadPresets().then(() => render());
