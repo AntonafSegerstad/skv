@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account – Kretsverket</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='10' width='26' height='18' rx='6' fill='%23fff' stroke='%233a2731' stroke-width='2'/%3E%3Cpath d='M6 11 Q10 1 22 3 Q27 4 29 9 L25 10 Q24 7 21 7 Q25 9 26 11Z' fill='%23d63a5e'/%3E%3Ccircle cx='12' cy='19' r='1.8' fill='%233a2731'/%3E%3Ccircle cx='20' cy='19' r='1.8' fill='%233a2731'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <a class="skip-link" href="#main">Skip to the registration form</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="sprite.svg#mascot"/></svg>
+        <span class="brand-text">
+          <span class="brand-name">Kretsverket</span>
+          <span class="brand-tagline">Santa's computer store</span>
+        </span>
+      </a>
+      <a class="button-secondary button-small" href="/">Back to the shop</a>
+    </div>
+  </header>
+
+  <main id="main" class="auth-main" tabindex="-1">
+    <div class="auth-card auth-card-wide">
+      <svg class="auth-mascot" aria-hidden="true" focusable="false"><use href="sprite.svg#mascot"/></svg>
+      <h1>Create your account</h1>
+      <p class="auth-intro">Get <strong>100 welcome bonus points</strong>, faster checkout and your order history in one place.</p>
+      <p class="required-note">All fields are required unless marked <span class="optional-tag">optional</span>.</p>
+
+      <form id="register-form" novalidate>
+        <div class="error-summary" tabindex="-1" role="alert" hidden></div>
+
+        <fieldset>
+          <legend>Log-in details</legend>
+          <div class="form-field">
+            <label for="username">Username</label>
+            <p class="field-hint" id="username-hint">3–32 characters: letters, numbers, dot, dash or underscore.</p>
+            <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" maxlength="32" aria-describedby="username-hint">
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required maxlength="254">
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <p class="field-hint" id="password-hint">At least 12 characters. A few random words with spaces work well, for example “snowy reindeer eats cake”. Any characters are allowed.</p>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="password-hint password-meter">
+              <button type="button" class="toggle-password" data-toggle-password="password"><span class="toggle-text">Show</span><span class="visually-hidden"> password</span></button>
+            </div>
+            <p class="password-meter" id="password-meter" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Name and delivery address</legend>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="first_name">First name</label>
+              <input id="first_name" name="first_name" type="text" autocomplete="given-name" required maxlength="100">
+            </div>
+            <div class="form-field">
+              <label for="last_name">Last name</label>
+              <input id="last_name" name="last_name" type="text" autocomplete="family-name" required maxlength="100">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="street">Street address</label>
+            <input id="street" name="street" type="text" autocomplete="street-address" required maxlength="200">
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="postal_code">Postal code</label>
+              <input id="postal_code" name="postal_code" type="text" autocomplete="postal-code" required maxlength="12">
+            </div>
+            <div class="form-field">
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" autocomplete="address-level2" required maxlength="100">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="country">Country</label>
+              <input id="country" name="country" type="text" autocomplete="country-name" required maxlength="100" value="Sweden">
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone <span class="optional-tag">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-check">
+          <input id="marketing_opt_in" name="marketing_opt_in" type="checkbox">
+          <label for="marketing_opt_in">Send me Christmas offers by email <span class="optional-tag">(optional)</span></label>
+        </div>
+
+        <p class="privacy-note">We store your details to deliver your orders and keep track of your bonus points. Your password is stored only as a secure one-way hash. You can delete your account at any time.</p>
+
+        <button type="submit" class="button-primary button-block">Create account</button>
+      </form>
+
+      <p class="auth-switch">Already have an account? <a id="login-link" href="login.html">Log in</a></p>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script src="register.js"></script>
+</body>
+</html>

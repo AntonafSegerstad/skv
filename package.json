@@ -1,0 +1,16 @@
+{
+  "name": "kretsverket-pc-builder",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Kretsverket – locally hosted PC builder with compatibility checks, customer accounts, assembly and Christmas Eve sleigh delivery",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "seed": "node scripts/seed.js",
+    "seed:reset": "node scripts/seed.js --reset",
+    "test": "node --test"
+  }
+}

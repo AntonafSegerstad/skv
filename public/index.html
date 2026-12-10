@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Santa's computer parts store. Build your own PC – every part is checked for compatibility.">
+  <title>Build your PC – Kretsverket, Santa's computer store</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='10' width='26' height='18' rx='6' fill='%23fff' stroke='%233a2731' stroke-width='2'/%3E%3Cpath d='M6 11 Q10 1 22 3 Q27 4 29 9 L25 10 Q24 7 21 7 Q25 9 26 11Z' fill='%23d63a5e'/%3E%3Ccircle cx='12' cy='19' r='1.8' fill='%233a2731'/%3E%3Ccircle cx='20' cy='19' r='1.8' fill='%233a2731'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#builder-heading">Skip to the PC builder</a>
+
+  <section class="promo-bar" aria-label="Announcement">
+    <p>Santa's workshop is open! Our elves check every build before it leaves the workshop.</p>
+  </section>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="sprite.svg#mascot"/></svg>
+        <span class="brand-text">
+          <span class="brand-name">Kretsverket</span>
+          <span class="brand-tagline">Santa's computer store</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a id="account-link" class="account-link" href="login.html" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="account-label">Log in</span>
+        </a>
+      <button id="basket-button" class="basket-button" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.4L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg>
+        <span>Basket</span>
+        <span class="badge" id="basket-count">0</span>
+        <span class="visually-hidden" id="basket-count-text">items</span>
+      </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Christmas PC builder</p>
+        <h1 id="hero-heading">Build the computer on your <span class="hl">wish list</span></h1>
+        <p class="hero-text">Pick your parts one at a time. We check that they fit together and tell you what is still missing before your computer can go in the basket.</p>
+        <ul class="usp-list">
+          <li>Compatibility checked for every part</li>
+          <li>Power supply sizing included</li>
+          <li>Prices shown excl. and incl. VAT</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="sparkle s1"><use href="sprite.svg#sparkle"/></svg>
+        <svg class="sparkle s2"><use href="sprite.svg#sparkle"/></svg>
+        <svg class="sparkle s3"><use href="sprite.svg#sparkle"/></svg>
+        <svg class="hero-mascot"><use href="sprite.svg#mascot"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="layout" tabindex="-1">
+    <h2 id="builder-heading" class="visually-hidden" tabindex="-1">PC builder</h2>
+
+    <nav class="steps-panel" aria-labelledby="steps-heading">
+      <div class="panel-head">
+        <h2 id="steps-heading">Your build</h2>
+        <p id="progress-text" class="progress-text"></p>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <ol id="slot-list" class="slot-list"></ol>
+      <button id="reset-build" type="button" class="button-secondary button-small">Clear build</button>
+    </nav>
+
+    <section class="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-head">
+        <h2 id="catalog-title" tabindex="-1">Choose a part</h2>
+        <p id="catalog-help" class="catalog-help"></p>
+      </div>
+      <div class="toolbar">
+        <div class="field">
+          <label for="search">Search</label>
+          <input id="search" type="search" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort">
+            <option value="recommended">Recommended</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+        <div class="field field-check">
+          <input type="checkbox" id="only-compatible">
+          <label for="only-compatible">Show only compatible parts</label>
+        </div>
+      </div>
+      <div id="capacity-info" class="capacity-info" hidden></div>
+      <p id="result-count" class="result-count" role="status"></p>
+      <ul id="part-list" class="part-list"></ul>
+      <div id="next-step" class="next-step"></div>
+    </section>
+
+    <aside id="status" class="status" aria-labelledby="status-title">
+      <h2 id="status-title" class="status-title"></h2>
+      <div id="status-body"></div>
+      <dl class="totals">
+        <div><dt>Estimated power draw</dt><dd id="power-need">–</dd></div>
+        <div><dt>Recommended power supply</dt><dd id="power-rec">–</dd></div>
+        <div><dt>Total excl. VAT</dt><dd id="total-ex">–</dd></div>
+        <div class="grand-total"><dt>Total incl. VAT (25%)</dt><dd id="total-inc">–</dd></div>
+      </dl>
+      <button id="add-to-basket" type="button" class="button-primary button-block" aria-describedby="add-hint">Add computer to basket</button>
+      <p id="add-hint" class="hint"></p>
+    </aside>
+  </main>
+
+  <dialog id="basket-dialog" aria-labelledby="basket-title">
+    <div class="dialog-head">
+      <h2 id="basket-title">Your basket</h2>
+      <button id="close-basket" type="button" class="button-secondary button-small">Close</button>
+    </div>
+    <div id="basket-body"></div>
+    <div class="dialog-actions">
+      <button id="continue-shopping" type="button" class="button-secondary">Continue shopping</button>
+      <button id="checkout" type="button" class="button-primary">Check out</button>
+    </div>
+  </dialog>
+
+  <div id="announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <svg class="footer-mascot" aria-hidden="true" focusable="false"><use href="sprite.svg#mascot"/></svg>
+      <p><strong>Kretsverket</strong> – Santa's computer store. Prices are fictional and for demonstration only.</p>
+      <p>Part data: <a href="https://techfuelhq.com/tools/pc-builder/" target="_blank" rel="noopener">TechFuelHQ PC Builder Parts Dataset<span class="visually-hidden"> (opens in a new tab)</span></a>, licensed CC BY 4.0. Font: Nunito (SIL Open Font License).</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

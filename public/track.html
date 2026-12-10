@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track your delivery – Kretsverket</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='10' width='26' height='18' rx='6' fill='%23fff' stroke='%233a2731' stroke-width='2'/%3E%3Cpath d='M6 11 Q10 1 22 3 Q27 4 29 9 L25 10 Q24 7 21 7 Q25 9 26 11Z' fill='%23d63a5e'/%3E%3Ccircle cx='12' cy='19' r='1.8' fill='%233a2731'/%3E%3Ccircle cx='20' cy='19' r='1.8' fill='%233a2731'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="account-page">
+  <a class="skip-link" href="#main">Skip to the delivery status</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="sprite.svg#mascot"/></svg>
+        <span class="brand-text">
+          <span class="brand-name">Kretsverket</span>
+          <span class="brand-tagline">Santa's computer store</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a id="account-link" class="account-link" href="login.html" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="account-label">Log in</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="account-main" tabindex="-1">
+    <p><a href="account.html#orders">← Back to your orders</a></p>
+    <h1 class="track-title">Track your delivery</h1>
+    <p class="hint" id="order-line"></p>
+
+    <p id="loading" class="hint" role="status">Loading your delivery…</p>
+    <div id="track-error" class="form-alert" role="alert" hidden></div>
+
+    <div id="tracking" hidden>
+      <p id="demo-banner" class="demo-banner" hidden></p>
+
+      <section class="track-status" aria-labelledby="status-headline">
+        <svg class="track-status-icon" id="status-icon" aria-hidden="true" focusable="false"><use href="sprite.svg#sleigh"/></svg>
+        <div>
+          <h2 id="status-headline"></h2>
+          <p class="track-eta" id="status-eta"></p>
+          <p class="hint" id="status-location"></p>
+        </div>
+      </section>
+
+      <p class="live-line"><span class="live-dot" aria-hidden="true"></span> <span id="live-text">Connecting to Santa's sleigh…</span></p>
+
+      <div class="track-grid">
+        <section class="account-section" aria-labelledby="route-heading">
+          <h2 id="route-heading">Santa's route on Christmas Eve</h2>
+          <div class="route">
+            <div class="route-track" aria-hidden="true">
+              <div class="route-done" id="route-done"></div>
+              <svg class="route-sleigh" id="route-sleigh" focusable="false"><use href="sprite.svg#sleigh"/></svg>
+            </div>
+            <ol class="route-list" id="route-list"></ol>
+          </div>
+        </section>
+
+        <div>
+          <section class="account-section" aria-labelledby="steps-heading">
+            <h2 id="steps-heading">Delivery progress</h2>
+            <ol class="track-steps" id="track-steps"></ol>
+          </section>
+          <section class="account-section" aria-labelledby="details-heading">
+            <h2 id="details-heading">Delivery details</h2>
+            <dl class="track-details" id="track-details"></dl>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Announces only important changes (new status), not every update. -->
+    <div id="track-announcer" class="visually-hidden" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Kretsverket</strong> – Santa's computer store.</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="track.js"></script>
+</body>
+</html>

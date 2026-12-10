@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+      <symbol id="mascot" viewBox="0 0 240 240">
+        <ellipse cx="120" cy="224" rx="78" ry="9" fill="#f5d7df"/>
+        <path d="M102 186 h36 l9 30 h-54z" fill="#fff" stroke="#3a2731" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="26" y="72" width="188" height="120" rx="32" fill="#fff" stroke="#3a2731" stroke-width="5"/>
+        <rect x="42" y="90" width="156" height="86" rx="22" fill="#e3f4ec"/>
+        <ellipse cx="92" cy="128" rx="9" ry="11" fill="#3a2731"/>
+        <circle cx="95.5" cy="123" r="3.5" fill="#fff"/>
+        <ellipse cx="148" cy="128" rx="9" ry="11" fill="#3a2731"/>
+        <circle cx="151.5" cy="123" r="3.5" fill="#fff"/>
+        <ellipse cx="72" cy="150" rx="11" ry="6.5" fill="#ff9fb5"/>
+        <ellipse cx="168" cy="150" rx="11" ry="6.5" fill="#ff9fb5"/>
+        <path d="M108 146 q6 8 12 0 q6 8 12 0" fill="none" stroke="#3a2731" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M52 76 Q66 20 146 18 Q190 18 206 50 L190 58 Q180 42 162 44 Q182 60 188 76 Z" fill="#d63a5e" stroke="#3a2731" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="38" y="62" width="164" height="24" rx="12" fill="#fff" stroke="#3a2731" stroke-width="5"/>
+        <circle cx="204" cy="56" r="14" fill="#fff" stroke="#3a2731" stroke-width="5"/>
+      </symbol>
+      <symbol id="sparkle" viewBox="-12 -12 24 24">
+        <path d="M0 -11 Q1.5 -1.5 11 0 Q1.5 1.5 0 11 Q-1.5 1.5 -11 0 Q-1.5 -1.5 0 -11Z" fill="#f6c453"/>
+      </symbol>
+      <symbol id="bauble-happy" viewBox="0 0 48 48">
+        <rect x="18" y="3" width="12" height="8" rx="3" fill="#f6c453" stroke="#1f6a4b" stroke-width="2.5"/>
+        <circle cx="24" cy="28" r="17" fill="#dff3ea" stroke="#1f6a4b" stroke-width="3"/>
+        <path d="M15 26 q3 -4 6 0 M27 26 q3 -4 6 0" fill="none" stroke="#1f6a4b" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="13.5" cy="32" rx="3.5" ry="2.2" fill="#ff9fb5"/>
+        <ellipse cx="34.5" cy="32" rx="3.5" ry="2.2" fill="#ff9fb5"/>
+        <path d="M20 32 q4 5 8 0" fill="none" stroke="#1f6a4b" stroke-width="2.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="bauble-worried" viewBox="0 0 48 48">
+        <rect x="18" y="3" width="12" height="8" rx="3" fill="#f6c453" stroke="#b4182d" stroke-width="2.5"/>
+        <circle cx="24" cy="28" r="17" fill="#ffe3e8" stroke="#b4182d" stroke-width="3"/>
+        <circle cx="18" cy="26" r="2.6" fill="#b4182d"/>
+        <circle cx="30" cy="26" r="2.6" fill="#b4182d"/>
+        <path d="M14 21 l5 -2 M34 21 l-5 -2" stroke="#b4182d" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M19 35 q2.5 -3 5 0 q2.5 3 5 0" fill="none" stroke="#b4182d" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M38 14 q3 5 0 7 q-3 -2 0 -7Z" fill="#8fc7ff"/>
+      </symbol>
+      <symbol id="sleigh" viewBox="0 0 96 64">
+        <rect x="46" y="8" width="18" height="16" rx="3" fill="#23694f" stroke="#3a2731" stroke-width="2.5"/>
+        <path d="M55 8 v16 M46 16 h18" stroke="#f6c453" stroke-width="3"/>
+        <rect x="30" y="12" width="16" height="12" rx="3" fill="#f6c453" stroke="#3a2731" stroke-width="2.5"/>
+        <path d="M38 12 v12" stroke="#d63a5e" stroke-width="3"/>
+        <path d="M14 22 h62 q8 0 8 9 v4 q0 9 -10 9 H30 q-12 0 -16 -12 Z" fill="#d63a5e" stroke="#3a2731" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="38" cy="33" r="3" fill="#3a2731"/>
+        <circle cx="52" cy="33" r="3" fill="#3a2731"/>
+        <path d="M42 38 q3 3 6 0" fill="none" stroke="#3a2731" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="32" cy="37" rx="4" ry="2.5" fill="#ff9fb5"/>
+        <ellipse cx="58" cy="37" rx="4" ry="2.5" fill="#ff9fb5"/>
+        <path d="M8 54 h72 q10 0 12 -8" fill="none" stroke="#3a2731" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M30 44 v10 M66 44 v10" stroke="#3a2731" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="house" viewBox="0 0 48 48">
+        <path d="M6 24 L24 8 L42 24" fill="none" stroke="#3a2731" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11 21 V40 H37 V21" fill="#fff" stroke="#3a2731" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M6 24 L24 8 L42 24 L38 26 L24 14 L10 26 Z" fill="#d63a5e"/>
+        <rect x="20" y="28" width="8" height="12" rx="2" fill="#23694f"/>
+        <circle cx="24" cy="23" r="2.5" fill="#f6c453"/>
+      </symbol>
+    </defs>
+</svg>

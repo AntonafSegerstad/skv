@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My account – Kretsverket</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='10' width='26' height='18' rx='6' fill='%23fff' stroke='%233a2731' stroke-width='2'/%3E%3Cpath d='M6 11 Q10 1 22 3 Q27 4 29 9 L25 10 Q24 7 21 7 Q25 9 26 11Z' fill='%23d63a5e'/%3E%3Ccircle cx='12' cy='19' r='1.8' fill='%233a2731'/%3E%3Ccircle cx='20' cy='19' r='1.8' fill='%233a2731'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="account-page">
+  <a class="skip-link" href="#main">Skip to your account</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="sprite.svg#mascot"/></svg>
+        <span class="brand-text">
+          <span class="brand-name">Kretsverket</span>
+          <span class="brand-tagline">Santa's computer store</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a class="button-secondary button-small" href="/">Back to the shop</a>
+        <button id="logout" type="button" class="button-secondary button-small">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="account-main" tabindex="-1">
+    <p id="loading" class="hint" role="status">Loading your account…</p>
+
+    <div id="account" hidden>
+      <section class="account-hero" aria-labelledby="welcome-heading">
+        <div>
+          <h1 id="welcome-heading">Hi <span id="welcome-name"></span>!</h1>
+          <p class="hint" id="member-since"></p>
+        </div>
+        <div class="points-card">
+          <svg class="points-star" aria-hidden="true" focusable="false"><use href="sprite.svg#sparkle"/></svg>
+          <p><span class="points-number" id="points-balance">0</span> <span class="points-label">bonus points</span></p>
+          <p class="hint">You earn 1 point for every 10 kr you spend.</p>
+        </div>
+      </section>
+
+      <nav class="account-nav" aria-label="Account sections">
+        <ul>
+          <li><a href="#orders">Orders</a></li>
+          <li><a href="#bonus">Bonus points</a></li>
+          <li><a href="#profile">Personal details</a></li>
+          <li><a href="#password">Password</a></li>
+          <li><a href="#security">Security</a></li>
+        </ul>
+      </nav>
+
+      <section id="orders" class="account-section" aria-labelledby="orders-heading" tabindex="-1">
+        <h2 id="orders-heading">Your orders</h2>
+        <div id="orders-list"></div>
+      </section>
+
+      <section id="bonus" class="account-section" aria-labelledby="bonus-heading" tabindex="-1">
+        <h2 id="bonus-heading">Bonus point history</h2>
+        <div id="bonus-list"></div>
+      </section>
+
+      <section id="profile" class="account-section" aria-labelledby="profile-heading" tabindex="-1">
+        <h2 id="profile-heading">Personal details and delivery address</h2>
+        <form id="profile-form" novalidate>
+          <div class="error-summary" tabindex="-1" role="alert" hidden></div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="first_name">First name</label>
+              <input id="first_name" name="first_name" type="text" autocomplete="given-name" required maxlength="100">
+            </div>
+            <div class="form-field">
+              <label for="last_name">Last name</label>
+              <input id="last_name" name="last_name" type="text" autocomplete="family-name" required maxlength="100">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required maxlength="254">
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone <span class="optional-tag">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+            </div>
+          </div>
+          <div class="form-field" id="email-password-field" hidden>
+            <label for="profile_current_password">Current password</label>
+            <p class="field-hint" id="profile-pw-hint">For your security, enter your password to change your email address.</p>
+            <input id="profile_current_password" name="current_password" type="password" autocomplete="current-password" maxlength="1024" aria-describedby="profile-pw-hint">
+          </div>
+          <div class="form-field">
+            <label for="street">Street address</label>
+            <input id="street" name="street" type="text" autocomplete="street-address" required maxlength="200">
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="postal_code">Postal code</label>
+              <input id="postal_code" name="postal_code" type="text" autocomplete="postal-code" required maxlength="12">
+            </div>
+            <div class="form-field">
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" autocomplete="address-level2" required maxlength="100">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="country">Country</label>
+            <input id="country" name="country" type="text" autocomplete="country-name" required maxlength="100">
+          </div>
+          <div class="form-check">
+            <input id="marketing_opt_in" name="marketing_opt_in" type="checkbox">
+            <label for="marketing_opt_in">Send me Christmas offers by email</label>
+          </div>
+          <p class="form-success" role="status" id="profile-status"></p>
+          <button type="submit" class="button-primary">Save details</button>
+        </form>
+      </section>
+
+      <section id="password" class="account-section" aria-labelledby="password-heading" tabindex="-1">
+        <h2 id="password-heading">Change password</h2>
+        <form id="password-form" novalidate>
+          <div class="error-summary" tabindex="-1" role="alert" hidden></div>
+          <!-- Hidden username field helps password managers update the right entry. -->
+          <input type="text" name="username" id="pw-username" autocomplete="username" class="visually-hidden" tabindex="-1" aria-hidden="true">
+          <div class="form-field">
+            <label for="current_password">Current password</label>
+            <div class="password-wrap">
+              <input id="current_password" name="current_password" type="password" autocomplete="current-password" required maxlength="1024">
+              <button type="button" class="toggle-password" data-toggle-password="current_password"><span class="toggle-text">Show</span><span class="visually-hidden"> current password</span></button>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="new_password">New password</label>
+            <p class="field-hint" id="new-password-hint">At least 12 characters. Changing your password logs you out on all other devices.</p>
+            <div class="password-wrap">
+              <input id="new_password" name="new_password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" aria-describedby="new-password-hint">
+              <button type="button" class="toggle-password" data-toggle-password="new_password"><span class="toggle-text">Show</span><span class="visually-hidden"> new password</span></button>
+            </div>
+          </div>
+          <p class="form-success" role="status" id="password-status"></p>
+          <button type="submit" class="button-primary">Change password</button>
+        </form>
+      </section>
+
+      <section id="security" class="account-section" aria-labelledby="security-heading" tabindex="-1">
+        <h2 id="security-heading">Security</h2>
+        <div class="security-block">
+          <h3>Log out everywhere</h3>
+          <p>If you used a shared computer or think someone else knows your password, log out on all devices.</p>
+          <button id="logout-all" type="button" class="button-secondary">Log out on all devices</button>
+        </div>
+        <div class="security-block danger-zone">
+          <h3>Delete account</h3>
+          <p>This permanently deletes your account, order history and bonus points. It cannot be undone.</p>
+          <form id="delete-form" novalidate>
+            <div class="error-summary" tabindex="-1" role="alert" hidden></div>
+            <div class="form-field">
+              <label for="delete_password">Your password</label>
+              <input id="delete_password" name="current_password" type="password" autocomplete="current-password" required maxlength="1024">
+            </div>
+            <div class="form-check">
+              <input id="delete_confirm" name="confirm" type="checkbox">
+              <label for="delete_confirm">I understand that my account and bonus points will be deleted</label>
+            </div>
+            <button type="submit" class="button-danger">Delete my account</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Kretsverket</strong> – Santa's computer store.</p>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>
