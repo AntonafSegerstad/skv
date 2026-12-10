@@ -47,17 +47,24 @@ Egenskap: Kretsverket PC Builder
     När kunden tar bort grafikkortet
     Så ska det försvinna från bygget och kategorin markeras som saknad
 
-  @BR-01
+  @BR-01 @FR-09
   Scenario: Inkompatibel socket
     Givet att en AM5-processor är vald
-    När kunden väljer ett LGA1851-moderkort
-    Så ska socketkonflikten förklaras och slutförande blockeras
+    När kunden granskar ett LGA1851-moderkort i komponentväljaren
+    Så ska alternativet vara grått, ej valbart och märkt Inkompatibel
+    Och socketkonflikten ska förklaras
 
-  @BR-02
+  @BR-02 @FR-09
   Scenario: Inkompatibelt chipset
     Givet att en processor är vald
-    När kunden väljer ett moderkort med ett chipset som processorn inte stöder
-    Så ska en chipsetkonflikt visas
+    När kunden granskar ett alternativ vars chipset saknas i processorns lista
+    Så ska moderkortsalternativet spärras och chipsetkonflikten förklaras
+
+  @FR-09 @BR-09
+  Scenario: Spärren uppdateras efter ändrade val
+    Givet att ett moderkort är valt och blockerar ett inkompatibelt processoralternativ
+    När kunden tar bort moderkortet så att konflikten upphör
+    Så ska processorn bli valbar igen
 
   @BR-03
   Scenario: Kompatibel minnestyp
@@ -110,7 +117,50 @@ Egenskap: Kretsverket PC Builder
   Scenario: Slutföra bygge
     Givet att bygget är komplett och kompatibelt
     När kunden trycker på slutförandeknappen
-    Så ska slutförandet bekräftas utan att faktisk order eller varukorg skapas
+    Så ska valda delar sparas som ett bygge i varukorgen
+
+  @FR-06 @BR-10 @BR-11
+  Scenario: Spara komplett bygge när kompatibilitetsuppgifter saknas
+    Givet att alla sju kategorier har giltiga val ur en tillgänglig katalog
+    Och en kompatibilitetskontroll inte kan verifieras
+    Och det inte finns någon bekräftad konflikt
+    När kunden granskar och lägger bygget i varukorgen
+    Så ska slutförandeknappen vara tillgänglig med en tydlig varning
+    Och bekräftelsen ska ange att kompatibiliteten inte är verifierad
+
+  @FR-12 @FR-13
+  Scenario: Återkommande kund redigerar en sparad varukorg
+    Givet att kunden har sparat ett bygge och en leveransadress på sitt konto
+    När kunden loggar in och sparar ett ändrat bygge
+    Så ska den redigerade raden ersätta den tidigare raden
+    Och den sparade leveransadressen ska kunna användas vid nästa bokning
+
+  @FR-14 @BR-15 @BR-16
+  Scenario: Två kunder försöker boka sista platsen
+    Givet att ett leveransintervall på julafton har en plats kvar
+    När två olika inloggade kunder bekräftar samtidigt
+    Så ska endast en ny bokning sparas
+    Och kunden som behöver välja ny tid ska ha sitt bygge kvar i varukorgen
+
+  @FR-06 @BR-10
+  Scenario: Bekräftad konflikt blockerar ett komplett bygge
+    Givet att alla sju kategorier har giltiga val
+    När en kataloguppdatering visar en bekräftad konflikt mellan två valda delar
+    Så ska konflikten visas och slutförandeknappen spärras
+
+  @FR-10 @BR-07 @BR-08
+  Scenario: Flera lagringsenheter delar inte på samma port
+    Givet att moderkortet har fyra lediga SATA-portar och en ledig NVMe-plats
+    När kunden väljer fyra SATA-enheter
+    Så ska ett femte SATA-val spärras medan NVMe är valbart
+    Och en SATA-enhet ska bli valbar igen när en port frigörs
+
+  @FR-11 @BR-08 @BR-13 @BR-14
+  Scenario: Minneskit fyller alla minnesplatser
+    Givet att moderkortet har fyra minnesplatser och stöder 64 GB
+    När kunden väljer två identiska kit som vardera innehåller två 16 GB-moduler
+    Så ska fyra använda platser och 64 GB visas
+    Och ett tredje kit ska spärras
 
   @NFR-01
   Scenario: Mobiltelefon

@@ -35,8 +35,18 @@
 
 Saknade fält hanteras explicit. Ändra inte seedfilens produktvärden. Nya produkter ska följa samma kontrakt. Fält för detaljerad SATA- och M.2-kompatibilitet saknas delvis; besluta hur API:t ska kompletteras innan full verifiering krävs.
 
+### Verifierade lagringsanslutningar
+
+Det valfria moderkortsfältet `storage_connections` listar anslutningarna. Varje post motsvarar en fysisk plats och innehåller `interface` (`NVMe` eller `SATA`). `available` anger tillgänglighet i bygget. För NVMe anger `m2_sizes` stödda M.2-format, som `["2280"]`. `name` och `pcie_gen` kan anges som beskrivande metadata. Dokumentera tillverkarens källa i `storage_connections_source`.
+
+En lista ska vara komplett för de två gränssnitten. Ange `available: true` för en plats som kan användas samtidigt som övriga tillgängliga platser. Ange `available: false` för en spärrad plats och lämna värdet tomt eller utelämnat vid okänd tillgänglighet. Utelämna hela listan om inventeringen är ofullständig. BR-07 kontrollerar att varje lagringsenhet kan tilldelas en egen anslutning med rätt stöd. PCIe-generation används som information. Om delad anslutning kan påverka tillgängligheten och villkoret är okänt bedöms platsen som ej verifierad.
+
+### Minneskit
+
+Fältet `kit` anger antal moduler och kapacitet per modul, exempelvis `2x16GB`. Fältet `capacity_gb` anger hela kitets kapacitet. BR-13 räknar modulerna och BR-14 räknar den totala kapaciteten för samtliga valda exemplar. Okända uppgifter lämnas som ej verifierade.
+
 ## Prisdata
-`purchase_price_ore` är fiktivt inköpspris i svenska ören exklusive moms (239000 = 2390 SEK). Det är inte ett fastställt kundpris. Försäljningspris, marginal och moms kräver separat godkänd regel.
+`purchase_price_ore` är en intern uppgift i seedfilen, angiven i svenska ören exklusive moms. Det publika katalog-API:t returnerar endast kundrelevanta produkt- och kompatibilitetsfält. Kundpris, marginal och moms kräver en separat godkänd regel.
 
 ## Licens
-TechFuelHQ PC Builder Parts Dataset (CC BY 4.0). https://techfuelhq.com/tools/pc-builder/ — katalogen har kompletterats med fiktiva inköpspriser för utvecklingsövningen.
+TechFuelHQ PC Builder Parts Dataset (CC BY 4.0). https://techfuelhq.com/tools/pc-builder/
