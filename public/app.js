@@ -155,6 +155,7 @@
       if (current) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
+    renderHero(false);
     const views = { bygg: viewBuild, varukorg: viewCart, kassa: viewCheckout, konto: viewAccount, bestallningar: viewOrders, order: viewOrder };
     const view = views[r.name] || viewNotFound;
     const content = view(r.arg);
@@ -384,6 +385,62 @@
       for (const i of state.check.invalid) s.add(i.id);
     }
     return s;
+  }
+
+  // Cyberpunk-animation överst på startsidan. Stillbild vid minskad rörelse eller paus (WCAG 2.2.2).
+  function heroBanner() {
+    const paused = !!store.get('kv_hero_paused', false);
+    const img = h('img', {
+      src: paused ? '/hero-build-static.svg' : '/hero-build.svg',
+      alt: 'Cyberpunk-animation: en dator byggs ihop del för del i neonljus och startar med texten System online.',
+      width: '800',
+      height: '300',
+      class: 'hero-img',
+    });
+    const picture = h(
+      'picture',
+      {},
+      paused ? null : h('source', { srcset: '/hero-build-static.svg', media: '(prefers-reduced-motion: reduce)' }),
+      img
+    );
+    return h(
+      'div',
+      { class: 'hero' },
+      picture,
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'hero-toggle',
+          id: 'hero-toggle',
+          'aria-pressed': paused ? 'true' : 'false',
+          onclick: () => {
+            store.set('kv_hero_paused', !paused);
+            announce(paused ? 'Animationen spelas.' : 'Animationen är pausad.');
+            renderHero(true);
+            focusLater('hero-toggle');
+          },
+        },
+        paused ? '▶ Spela animation' : '❚❚ Pausa animation'
+      )
+    );
+  }
+
+  // Animationen ligger i det gröna sidhuvudet och visas bara på startsidan. Den byggs bara om när
+  // sidan byts eller pausläget ändras, så att den inte startar om vid varje klick i bygglistan.
+  let heroShown = false;
+  function renderHero(force) {
+    const slot = document.getElementById('header-hero');
+    if (!slot) return;
+    const show = route().name === 'bygg';
+    if (!show) {
+      if (heroShown) slot.replaceChildren();
+      heroShown = false;
+      return;
+    }
+    if (heroShown && !force) return;
+    slot.replaceChildren(heroBanner());
+    heroShown = true;
   }
 
   function viewBuild() {

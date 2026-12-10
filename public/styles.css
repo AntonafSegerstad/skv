@@ -349,3 +349,20 @@ button.fun:hover { background: linear-gradient(135deg, #6a1fd6, #9c0e26); box-sh
   0%, 100% { transform: rotate(-1.5deg); }
   50% { transform: rotate(2deg) translateY(-2px); }
 }
+
+/* ---------- Cyberpunk-animation på startsidan ---------- */
+.header-hero { position: relative; }
+.header-hero:not(:empty) { padding-bottom: 1.1rem; }
+.hero {
+  position: relative; margin: 0; border-radius: var(--radius); overflow: hidden;
+  background: #0a0320; border: 2px solid #ff2bd6;
+  box-shadow: 0 0 0 2px #00f0ff inset, 0 0 24px rgba(255, 43, 214, 0.45), 0 0 48px rgba(0, 240, 255, 0.25);
+}
+.hero picture, .hero-img { display: block; width: 100%; height: auto; }
+.hero-toggle {
+  position: absolute; right: 0.75rem; bottom: 0.75rem; min-height: 36px; padding: 0.3rem 0.9rem; font-size: 0.9rem;
+  background: rgba(10, 3, 32, 0.85); color: #f5f0ff; border: 2px solid #00f0ff; box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+  font-family: Consolas, "Courier New", monospace;
+}
+.hero-toggle:hover { background: #ff2bd6; color: #0a0320; border-color: #ff2bd6; box-shadow: 0 0 14px rgba(255, 43, 214, 0.8); }
+.hero-toggle:focus-visible { outline-color: #ffe600; }

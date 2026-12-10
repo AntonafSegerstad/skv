@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="t">
+  <title id="t">Cyberpunk-bild: en färdigbyggd dator i neonljus med texten System online</title>
+  <!-- Stillbild (genererad från hero-build.svg utan animationer) för minskad rörelse och paus. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14052e"/>
+      <stop offset="60%" stop-color="#0a0320"/>
+      <stop offset="100%" stop-color="#1d0633"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe600"/>
+      <stop offset="100%" stop-color="#ff2bd6"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bigglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000" opacity="0.18"/>
+    </pattern>
+    <clipPath id="sunclip"><rect x="560" y="150" width="220" height="140"/></clipPath>
+  </defs>
+
+  <!-- Bakgrund, synthwave-sol och perspektivrutnät -->
+  <rect width="800" height="300" fill="url(#bg)"/>
+  <g clip-path="url(#sunclip)" opacity="0.55">
+    <circle cx="670" cy="230" r="70" fill="url(#sun)"/>
+    <g fill="#0a0320">
+      <rect x="590" y="212" width="160" height="4"/>
+      <rect x="590" y="224" width="160" height="6"/>
+      <rect x="590" y="238" width="160" height="8"/>
+    </g>
+  </g>
+  <g stroke="#ff2bd6" stroke-width="1" opacity="0.35">
+    <line x1="0" y1="250" x2="800" y2="250"/>
+    <line x1="0" y1="262" x2="800" y2="262"/>
+    <line x1="0" y1="278" x2="800" y2="278"/>
+    <line x1="0" y1="298" x2="800" y2="298"/>
+    <line x1="400" y1="250" x2="-200" y2="300"/>
+    <line x1="400" y1="250" x2="100" y2="300"/>
+    <line x1="400" y1="250" x2="300" y2="300"/>
+    <line x1="400" y1="250" x2="500" y2="300"/>
+    <line x1="400" y1="250" x2="700" y2="300"/>
+    <line x1="400" y1="250" x2="1000" y2="300"/>
+  </g>
+
+  <!-- ============ DATORN ============ -->
+  <!-- Chassi: ritas upp med neonlinje -->
+  <g filter="url(#glow)">
+    <rect x="70" y="28" width="300" height="236" rx="10" fill="#0d0526" fill-opacity="0.85" stroke="#00f0ff" stroke-width="3"
+          stroke-dasharray="1072" stroke-dashoffset="0">
+    </rect>
+    <!-- Glasruta -->
+    <rect x="80" y="38" width="280" height="216" rx="6" fill="none" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+
+  <!-- Moderkort: glider in från vänster -->
+  <g>
+    <rect x="92" y="48" width="180" height="150" rx="4" fill="#160736" stroke="#ff2bd6" stroke-width="2.5" filter="url(#glow)"/>
+    <g stroke="#ff2bd6" stroke-opacity="0.55" stroke-width="1.2" fill="none">
+      <path d="M100 70 H140 V100 H170"/>
+      <path d="M100 130 H130 V160 H200 V190"/>
+      <path d="M260 60 V110 H230"/>
+      <path d="M180 150 H250 V185"/>
+    </g>
+    <g fill="#ff2bd6" opacity="0.8">
+      <circle cx="170" cy="100" r="2"/><circle cx="200" cy="190" r="2"/><circle cx="230" cy="110" r="2"/><circle cx="250" cy="185" r="2"/>
+    </g>
+  </g>
+
+  <!-- Processor: släpps ner -->
+  <g>
+    <rect x="150" y="70" width="46" height="46" rx="3" fill="#06202a" stroke="#00f0ff" stroke-width="2.5" filter="url(#glow)"/>
+    <rect x="160" y="80" width="26" height="26" fill="none" stroke="#00f0ff" stroke-width="1.5"/>
+    <text x="173" y="97" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="8" fill="#00f0ff">CPU</text>
+  </g>
+
+  <!-- Minne: två stickor ner i platserna -->
+  <g>
+    <rect x="214" y="60" width="9" height="66" rx="1.5" fill="#2a0a14" stroke="#ffe600" stroke-width="2" filter="url(#glow)"/>
+    <rect x="229" y="60" width="9" height="66" rx="1.5" fill="#2a0a14" stroke="#ffe600" stroke-width="2" filter="url(#glow)"/>
+  </g>
+
+  <!-- Grafikkort: glider in från höger -->
+  <g>
+    <rect x="92" y="150" width="230" height="38" rx="5" fill="#140a00" stroke="#ff8a00" stroke-width="2.5" filter="url(#glow)"/>
+    <g fill="none" stroke="#ff8a00" stroke-width="2">
+      <circle cx="140" cy="169" r="14"/>
+      <circle cx="200" cy="169" r="14"/>
+      <circle cx="260" cy="169" r="14"/>
+    </g>
+    <g stroke="#ff8a00" stroke-width="2">
+      <g><line x1="140" y1="157" x2="140" y2="181"/><line x1="128" y1="169" x2="152" y2="169"/></g>
+      <g><line x1="200" y1="157" x2="200" y2="181"/><line x1="188" y1="169" x2="212" y2="169"/></g>
+      <g><line x1="260" y1="157" x2="260" y2="181"/><line x1="248" y1="169" x2="272" y2="169"/></g>
+    </g>
+    <text x="300" y="173" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="8" fill="#ff8a00">GPU</text>
+  </g>
+
+  <!-- Nätaggregat: upp från botten -->
+  <g>
+    <rect x="92" y="210" width="120" height="40" rx="4" fill="#00140c" stroke="#00ff9c" stroke-width="2.5" filter="url(#glow)"/>
+    <g stroke="#00ff9c" stroke-width="1.2" opacity="0.7">
+      <line x1="104" y1="218" x2="104" y2="242"/><line x1="112" y1="218" x2="112" y2="242"/><line x1="120" y1="218" x2="120" y2="242"/>
+      <line x1="128" y1="218" x2="128" y2="242"/><line x1="136" y1="218" x2="136" y2="242"/>
+    </g>
+    <text x="180" y="234" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="8" fill="#00ff9c">PSU</text>
+  </g>
+
+  <!-- Lagring (M.2) -->
+  <g>
+    <rect x="160" y="128" width="70" height="12" rx="2" fill="#120022" stroke="#b46bff" stroke-width="2" filter="url(#glow)"/>
+  </g>
+
+  <!-- Kablar ritas när allt är på plats -->
+  <g fill="none" stroke="#00ff9c" stroke-width="2" stroke-linecap="round" opacity="0.9" filter="url(#glow)">
+    <path d="M200 210 C 200 200, 260 205, 262 190" stroke-dasharray="90" stroke-dashoffset="0">
+    </path>
+    <path d="M150 210 C 140 190, 90 130, 120 118" stroke-dasharray="140" stroke-dashoffset="0">
+    </path>
+  </g>
+
+  <!-- Chassifläktar i fronten -->
+  <g stroke="#00f0ff" stroke-width="2" fill="none" filter="url(#glow)">
+    <circle cx="330" cy="80" r="22"/>
+    <circle cx="330" cy="140" r="22"/>
+    <circle cx="330" cy="200" r="22"/>
+    <g><path d="M330 60 Q 340 80 330 80 Q 320 80 330 100 M 310 80 Q 330 70 330 80 Q 330 90 350 80"/></g>
+    <g><path d="M330 120 Q 340 140 330 140 Q 320 140 330 160 M 310 140 Q 330 130 330 140 Q 330 150 350 140"/></g>
+    <g><path d="M330 180 Q 340 200 330 200 Q 320 200 330 220 M 310 200 Q 330 190 330 200 Q 330 210 350 200"/></g>
+  </g>
+
+  <!-- Ström på: RGB-list och glöd -->
+  <rect x="78" y="32" width="284" height="5" rx="2" fill="#00f0ff" opacity="1">
+  </rect>
+  <rect x="70" y="28" width="300" height="236" rx="10" fill="#00f0ff" opacity="0" filter="url(#bigglow)">
+  </rect>
+
+  <!-- ============ TEXT ============ -->
+  <g font-family="Consolas, 'Courier New', monospace" font-weight="700">
+    <!-- Glitchad logotyp -->
+    <text x="420" y="78" font-size="46" fill="#ff2bd6" opacity="0.85">KRETSVERKET
+    </text>
+    <text x="420" y="78" font-size="46" fill="#00f0ff" opacity="0.85">KRETSVERKET
+    </text>
+    <text x="420" y="78" font-size="46" fill="#f5f0ff" filter="url(#glow)">KRETSVERKET</text>
+    <text x="422" y="102" font-size="13" fill="#ff2bd6" letter-spacing="3">// BYGG · MONTERA · STARTA</text>
+
+    <!-- Statusrader, en i taget -->
+    <g font-size="15" fill="#00f0ff">
+      <text x="422" y="150" opacity="0">&gt; MONTERAR MODERKORT_</text>
+      <text x="422" y="150" opacity="0">&gt; SÄTTER I PROCESSOR_</text>
+      <text x="422" y="150" opacity="0">&gt; LADDAR MINNE_</text>
+      <text x="422" y="150" opacity="0">&gt; KOPPLAR GRAFIKKORT_</text>
+      <text x="422" y="150" opacity="0">&gt; ANSLUTER STRÖM_</text>
+      <text x="422" y="150" opacity="0">&gt; DRAR KABLAR · BOOTAR_</text>
+      <text x="422" y="150" fill="#00ff9c" opacity="1">&gt; SYSTEM ONLINE ✓</text>
+    </g>
+
+    <!-- Förloppsindikator -->
+    <rect x="422" y="168" width="300" height="12" rx="6" fill="none" stroke="#ff2bd6" stroke-width="2"/>
+    <rect x="425" y="171" width="294" height="6" rx="3" fill="#ff2bd6" filter="url(#glow)">
+    </rect>
+  </g>
+
+  <!-- Scanlines över allt -->
+  <rect width="800" height="300" fill="url(#scan)"/>
+</svg>
