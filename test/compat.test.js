@@ -78,7 +78,7 @@ test('KR-010: effekten måste överstiga 1,20 × (CPU + GPU + 150) – lika ger 
 });
 
 test('KR-011: chassi som inte stöder moderkortets format ger konflikt (Mini-ITX = ITX, Micro-ATX = mATX)', () => {
-  const itxOnly = fakeCatalog([{ ...catalog.byId.get('case-h7-flow'), id: 'case-itx', supports_form_factors: ['ITX'] }]);
+  const itxOnly = fakeCatalog([{ ...catalog.byId.get('case-h7-flow'), id: 'case-itx', form_factor: 'ITX', supports_form_factors: ['ITX'] }]);
   assert.ok(checkBuild(itxOnly, { ...GOOD, case: 'case-itx' }).conflicts.some((c) => c.rule === 'form_factor'));
   const r = checkBuild(itxOnly, { ...GOOD, case: 'case-itx', motherboard: 'mb-asus-rog-strix-b850-i-gaming-wifi' });
   assert.ok(!r.conflicts.some((c) => c.rule === 'form_factor'), JSON.stringify(r.conflicts));
@@ -104,9 +104,30 @@ test('KR-013: fler NVMe-enheter än M.2-platser ger konflikt', () => {
   assert.ok(r.conflicts.some((c) => c.rule === 'storage'));
 });
 
-test('KR-013: Gen5 NVMe på Gen4-kort kan inte bedömas', () => {
+test('Katalogregel lagring: Gen5 NVMe på Gen4-kort ger konflikt, på Gen5-kort är det ok', () => {
   const r = checkBuild(catalog, { ...GOOD, storage: ['ssd-t705-2tb'] });
-  assert.equal(r.status, 'unknown');
+  assert.equal(r.status, 'conflict');
+  assert.ok(r.conflicts.some((c) => c.rule === 'storage'));
+  const gen5 = checkBuild(catalog, { ...GOOD, motherboard: 'mb-b850-edge', storage: ['ssd-t705-2tb'] });
+  assert.ok(!gen5.conflicts.some((c) => c.rule === 'storage'), JSON.stringify(gen5.conflicts));
+});
+
+test('Katalogregel chassi: ATX > mATX > ITX – ett ATX-chassi rymmer mindre kort', () => {
+  const xr = catalog.byId.get('case-montech-xr-black');
+  assert.deepEqual(xr.supports_form_factors, ['ATX']); // listar bara ATX i katalogen
+  const r = checkBuild(catalog, { ...GOOD, case: 'case-montech-xr-black', motherboard: 'mb-asus-rog-strix-b850-i-gaming-wifi' });
+  assert.ok(!r.conflicts.some((c) => c.rule === 'form_factor'), JSON.stringify(r.conflicts));
+  const small = checkBuild(catalog, { ...GOOD, case: 'case-pop-air-mini' }); // mATX-chassi, ATX-kort
+  assert.ok(small.conflicts.some((c) => c.rule === 'form_factor'));
+});
+
+test('Alla katalogregler följs vid val: SATA och Gen5-på-Gen4 gråas ut', () => {
+  const { blockedOptions: bo } = require('../lib/compat');
+  const b = bo(catalog, { motherboard: 'mb-b650-tomahawk' });
+  assert.match(b['samsung-870-evo-2tb'], /SATA/);
+  assert.match(b['ssd-t705-2tb'], /Gen5/);
+  assert.equal(b['ssd-sn850x-2tb'], undefined);
+  assert.match(bo(catalog, {})['wd-blue-sa510-2tb'], /SATA/); // även utan moderkort
 });
 
 test('KR-015: konflikt försvinner när orsaken tas bort', () => {
@@ -131,4 +152,57 @@ test('KR-051: ID i fel kategori ger fel', () => {
 test('alla katalogens moderkort och chassin normaliseras till kända format', () => {
   const { normFormFactor } = require('../lib/compat');
   for (const m of catalog.components.motherboard) assert.ok(['ATX', 'mATX', 'ITX'].includes(normFormFactor(m.form_factor)), m.form_factor);
+});
+
+// ---------------------------------------------------------------------------
+// Antal minneskit, utgråning, förslag och slumpat bygge
+const { blockedOptions, suggestAlternatives, randomBuild } = require('../lib/compat');
+
+test('Minne: antal kit begränsas av moderkortets RAM-platser och priset räknas per kit', () => {
+  const one = checkBuild(catalog, GOOD);
+  const two = checkBuild(catalog, { ...GOOD, ram_count: 2 }); // 2 × 2 moduler = 4 platser
+  assert.equal(two.status, 'ok');
+  const ram = catalog.byId.get(GOOD.ram);
+  assert.equal(two.total_ore - one.total_ore, ram.purchase_price_ore);
+  const three = checkBuild(catalog, { ...GOOD, ram_count: 3 });
+  assert.equal(three.status, 'conflict');
+  assert.ok(three.conflicts.some((k) => k.rule === 'ram_slots'));
+  // ITX-kort med två platser rymmer bara ett kit
+  const itx = checkBuild(catalog, { ...GOOD, motherboard: 'mb-asus-rog-strix-b850-i-gaming-wifi', ram_count: 2 });
+  assert.ok(itx.conflicts.some((k) => k.rule === 'ram_slots'));
+  assert.equal(checkBuild(catalog, { ...GOOD, ram_count: 0 }).status, 'invalid');
+  assert.equal(checkBuild(catalog, { ...GOOD, ram_count: 1.5 }).status, 'invalid');
+});
+
+test('Utgråning: delar som inte passar med valda delar markeras med anledning', () => {
+  const blocked = blockedOptions(catalog, { cpu: 'cpu-r5-9600x' });
+  assert.match(blocked['mb-z890-tomahawk'], /sockel/i); // Intel-kort passar inte AM5
+  assert.equal(blocked['mb-b650-tomahawk'], undefined); // AM5-kort passar
+  const withCase = blockedOptions(catalog, { case: 'case-cooler-master-nr200' }); // ITX, max 330 mm
+  assert.ok(withCase['mb-b650-tomahawk']); // ATX
+  assert.ok(withCase['gpu-nvidia-asus-rog-astral-rtx5090-o32g']); // 357,6 mm
+  // Med tomt bygge är bara SATA-enheterna utgråade (de kan aldrig godkännas).
+  assert.ok(Object.keys(blockedOptions(catalog, {})).every((id) => /SATA/.test(catalog.byId.get(id).interface || '')));
+});
+
+test('Förslag: en konflikt ger ett byte som löser den', () => {
+  const build = { ...GOOD, motherboard: 'mb-z890-tomahawk' };
+  const list = suggestAlternatives(catalog, build);
+  assert.ok(list.length >= 1);
+  for (const sg of list) {
+    const fixed = { ...build, [sg.category]: sg.with };
+    assert.ok(checkBuild(catalog, fixed).conflicts.length < checkBuild(catalog, build).conflicts.length);
+  }
+  assert.ok(list.some((sg) => sg.resolves_all && sg.category === 'motherboard'));
+  assert.deepEqual(suggestAlternatives(catalog, GOOD), []);
+});
+
+test('Slumpat bygge är alltid komplett och godkänt', () => {
+  let seed = 42;
+  const rng = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 25; i++) {
+    const b = randomBuild(catalog, rng);
+    assert.ok(b, 'inget bygge');
+    assert.equal(checkBuild(catalog, b).status, 'ok', JSON.stringify(b));
+  }
 });

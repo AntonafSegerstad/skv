@@ -87,13 +87,19 @@
   ];
   const CAT_LABEL = Object.fromEntries(CATS.map((c) => [c.key, c.label]));
   const MAX_STORAGE = 4;
+  const MAX_RAM_KITS = 4;
+  const kitModules = (ram) => {
+    const m = /^(\d+)\s*x/i.exec((ram && ram.kit) || '');
+    return m ? Number(m[1]) : null;
+  };
+  const emptyBuild = () => ({ storage: [], ram_count: 1 });
 
   const state = {
     catalog: null,
     catalogError: null,
     catalogLoading: false,
     byId: new Map(),
-    build: store.get('kv_build', { storage: [] }),
+    build: store.get('kv_build', emptyBuild()),
     check: null,
     checkError: null,
     open: null, // vilken kategori som har vallistan öppen
@@ -104,6 +110,7 @@
     flash: null,
   };
   if (!Array.isArray(state.build.storage)) state.build.storage = [];
+  if (!Number.isInteger(state.build.ram_count)) state.build.ram_count = 1;
 
   function saveBuild() {
     store.set('kv_build', state.build);
@@ -136,6 +143,7 @@
     const activeId = document.activeElement && document.activeElement.id;
     lastRoute = routeKey;
     if (isNewRoute) {
+      if (r.name !== 'order') state.justOrdered = null; // tomten visas bara direkt efter beställningen
       ordersCache = null; // hämta orderstatus på nytt vid varje sidbyte
       orderCache = {};
       // ett meddelande som redan visats på en tidigare sida tas bort
@@ -250,6 +258,7 @@
   function buildPayload() {
     const b = {};
     for (const { key } of CATS) b[key] = key === 'storage' ? state.build.storage.slice() : state.build[key] || null;
+    b.ram_count = state.build.ram_count || 1;
     return b;
   }
 
@@ -280,9 +289,19 @@
     return `Bygget kontrollerat: ${parts.join(', ')}.`;
   }
 
-  function choose(cat, id) {
+  function choose(cat, id, replaceId) {
     state.flash = null;
-    if (cat === 'storage') {
+    // Katalogens kompatibilitetsregler: utgråade delar kan inte väljas.
+    const blockedReason = state.check && state.check.blocked && state.check.blocked[id];
+    if (blockedReason && !replaceId) {
+      announce(`${partName(state.byId.get(id))} passar inte med ditt bygge. ${blockedReason}`);
+      return;
+    }
+    if (cat === 'storage' && replaceId) {
+      const i = state.build.storage.indexOf(replaceId);
+      if (i >= 0) state.build.storage[i] = id;
+      announce(`${partName(state.byId.get(id))} ersätter ${partName(state.byId.get(replaceId))}.`);
+    } else if (cat === 'storage') {
       if (state.build.storage.length >= MAX_STORAGE) {
         announce(`Du kan välja högst ${MAX_STORAGE} lagringsenheter.`);
         return;
@@ -304,11 +323,52 @@
     state.flash = null;
     if (cat === 'storage') state.build.storage.splice(index, 1);
     else delete state.build[cat];
+    if (cat === 'ram') state.build.ram_count = 1;
     saveBuild();
     announce(`${CAT_LABEL[cat]} har tagits bort ur bygglistan.`);
     render();
     runCheck();
     focusLater(`toggle-${cat}`);
+  }
+  /** Högsta antal minneskit som valt moderkort har plats för. */
+  function maxRamKits() {
+    const mb = state.byId.get(state.build.motherboard);
+    const ram = state.byId.get(state.build.ram);
+    const per = kitModules(ram);
+    if (!mb || !per || !Number.isInteger(mb.ram_slots)) return 1;
+    return Math.max(1, Math.min(MAX_RAM_KITS, Math.floor(mb.ram_slots / per)));
+  }
+  function setRamCount(n) {
+    state.build.ram_count = n;
+    saveBuild();
+    announce(`Antal minneskit: ${n}.`);
+    render();
+    runCheck();
+  }
+  function clearBuild(message) {
+    state.build = emptyBuild();
+    state.open = null;
+    saveBuild();
+    if (message) announce(message);
+    render();
+    runCheck(false);
+  }
+  async function randomize() {
+    state.flash = null;
+    const r = await api('POST', '/api/build/random');
+    if (!r.ok || !r.data || !r.data.build) {
+      state.flash = { type: 'bad', text: (r.data && r.data.error) || 'Det gick inte att slumpa fram ett bygge. Försök igen.' };
+      render();
+      return;
+    }
+    state.build = { ...emptyBuild(), ...r.data.build };
+    state.open = null;
+    saveBuild();
+    state.flash = { type: 'ok', text: '🎲 Ett slumpat, kompatibelt bygge har laddats in. Byt gärna delar eller slumpa igen.' };
+    announce('Ett slumpat bygge har laddats in i bygglistan.');
+    render();
+    runCheck(false);
+    focusLater('random-build');
   }
   function focusLater(id) {
     requestAnimationFrame(() => {
@@ -352,6 +412,19 @@
       return h('div', {}, content);
     }
 
+    const hasAny = CATS.some((c) => (c.key === 'storage' ? state.build.storage.length : state.build[c.key]));
+    content.push(
+      h(
+        'div',
+        { class: 'build-toolbar' },
+        h('button', { type: 'button', id: 'random-build', class: 'fun', onclick: randomize }, h('span', { 'aria-hidden': 'true' }, '🎲'), ' Slumpa ett bygge'),
+        h(
+          'button',
+          { type: 'button', id: 'clear-build', class: 'secondary', disabled: !hasAny, onclick: () => clearBuild('Bygglistan har tömts.') },
+          'Töm bygglistan'
+        )
+      )
+    );
     const problems = problemPartsSet();
     const sections = CATS.map((cat) => categorySection(cat, problems));
     content.push(h('div', { class: 'layout-build' }, h('div', {}, sections), summaryPanel()));
@@ -374,7 +447,8 @@
             { class: `selected-part${bad ? ' has-problem' : ''}` },
             h('div', { class: 'part-name' }, c ? partName(c) : `Okänd del (${id})`),
             c ? h('p', { class: 'part-specs', text: `${specs(c)} · ${price(c.purchase_price_ore)}` }) : h('p', { class: 'part-specs', text: 'Delen finns inte i katalogen. Ta bort den och välj en giltig del.' }),
-            bad && c ? h('p', { class: 'part-specs' }, h('strong', { text: 'Har en konflikt – se kontrollen.' })) : null,
+            bad && c ? h('p', { class: 'part-specs' }, h('strong', { text: 'Har en konflikt – se förslag i bygglistan.' })) : null,
+            cat.key === 'ram' && c ? ramStepper() : null,
             h(
               'div',
               { class: 'actions' },
@@ -419,8 +493,33 @@
           toggleLabel
         )
       ),
+      cat.key === 'storage' ? storageHint() : null,
       selected,
       open ? picker(cat, items, selectedIds, pickerId) : h('div', { id: pickerId, hidden: true })
+    );
+  }
+
+  function storageHint() {
+    const mb = state.byId.get(state.build.motherboard);
+    const used = state.build.storage.length;
+    const text = mb
+      ? `${used} av högst ${MAX_STORAGE} valda. Moderkortet har ${mb.m2_slots} M.2-platser för NVMe-enheter.`
+      : `${used} av högst ${MAX_STORAGE} valda. Välj moderkort för att se hur många M.2-platser som finns.`;
+    return h('p', { class: 'hint', text });
+  }
+
+  function ramStepper() {
+    const n = state.build.ram_count || 1;
+    const max = maxRamKits();
+    const hint = state.build.motherboard ? `Moderkortet har plats för högst ${max} kit.` : 'Välj moderkort för att kunna lägga till fler kit.';
+    return h(
+      'div',
+      { class: 'qty', role: 'group', 'aria-labelledby': 'ram-qty-label' },
+      h('span', { id: 'ram-qty-label', class: 'qty-label', text: 'Antal kit' }),
+      h('button', { type: 'button', class: 'secondary qty-btn', id: 'ram-minus', disabled: n <= 1, 'aria-label': 'Ett kit färre', onclick: () => setRamCount(n - 1) }, '−'),
+      h('output', { class: 'qty-value', 'aria-live': 'polite', text: String(n) }),
+      h('button', { type: 'button', class: 'secondary qty-btn', id: 'ram-plus', disabled: n >= max, 'aria-label': 'Ett kit till', onclick: () => setRamCount(n + 1) }, '+'),
+      h('span', { class: 'hint', text: hint })
     );
   }
 
@@ -431,13 +530,20 @@
     function fillList() {
       const q = (state.filter[cat.key] || '').trim().toLowerCase();
       const shown = items.filter((c) => !q || `${c.vendor} ${c.model} ${specs(c)}`.toLowerCase().includes(q));
-      countEl.textContent = items.length === 0 ? 'Inga delar finns i den här kategorin.' : `Visar ${shown.length} av ${items.length} ${cat.plural}.`;
+      const nBlocked = shown.filter((c) => state.check && state.check.blocked && state.check.blocked[c.id] && !selectedIds.includes(c.id)).length;
+      countEl.textContent =
+        items.length === 0
+          ? 'Inga delar finns i den här kategorin.'
+          : `Visar ${shown.length} av ${items.length} ${cat.plural}.${nBlocked ? ` ${nBlocked} passar inte med det du redan valt och är utgråade.` : ''}`;
       listEl.replaceChildren(
         ...shown.map((c) => {
           const isSel = selectedIds.includes(c.id);
           const storageFull = cat.key === 'storage' && state.build.storage.length >= MAX_STORAGE;
+          const blockedReason = state.check && state.check.blocked ? state.check.blocked[c.id] : null;
           let btn;
-          if (cat.key === 'storage') {
+          if (blockedReason && !(isSel && cat.key !== 'storage')) {
+            btn = h('button', { type: 'button', id: `pick-${c.id}`, disabled: true, 'aria-describedby': `why-${c.id}` }, 'Passar inte');
+          } else if (cat.key === 'storage') {
             btn = h(
               'button',
               { type: 'button', id: `pick-${c.id}`, disabled: storageFull, onclick: () => choose(cat.key, c.id), 'aria-label': `Lägg till ${partName(c)}` },
@@ -452,10 +558,18 @@
               selectedIds.length ? 'Byt till' : 'Välj'
             );
           }
+          const blockedShown = blockedReason && !(isSel && cat.key !== 'storage');
           return h(
             'li',
-            { class: `part${isSel ? ' is-selected' : ''}` },
-            h('div', {}, h('div', { class: 'part-name' }, partName(c)), h('p', { class: 'part-specs', text: specs(c) }), c.notes ? h('p', { class: 'part-specs', text: c.notes }) : null),
+            { class: `part${isSel ? ' is-selected' : ''}${blockedShown ? ' is-blocked' : ''}` },
+            h(
+              'div',
+              {},
+              h('div', { class: 'part-name' }, partName(c)),
+              h('p', { class: 'part-specs', text: specs(c) }),
+              blockedShown ? h('p', { class: 'blocked-reason', id: `why-${c.id}`, text: `Passar inte med ditt bygge: ${blockedReason}` }) : null,
+              c.notes && !blockedShown ? h('p', { class: 'part-specs', text: c.notes }) : null
+            ),
             h('div', { class: 'part-actions' }, h('span', { class: 'part-price', text: price(c.purchase_price_ore) }), btn)
           );
         })
@@ -489,7 +603,15 @@
       if (!ids.length) lines.push(h('li', {}, h('span', {}, h('span', { class: 'cat', text: cat.label }), h('em', { text: 'Saknas' })), h('span', { text: '–' })));
       for (const id of ids) {
         const p = state.byId.get(id);
-        lines.push(h('li', {}, h('span', {}, h('span', { class: 'cat', text: cat.label }), p ? p.model : `Okänd del (${id})`), h('span', { text: p ? price(p.purchase_price_ore) : '–' })));
+        const qty = cat.key === 'ram' ? state.build.ram_count || 1 : 1;
+        lines.push(
+          h(
+            'li',
+            {},
+            h('span', {}, h('span', { class: 'cat', text: cat.label }), p ? `${qty > 1 ? qty + ' × ' : ''}${p.model}` : `Okänd del (${id})`),
+            h('span', { text: p ? price(p.purchase_price_ore * qty) : '–' })
+          )
+        );
       }
     }
     const boxes = [];
@@ -520,7 +642,8 @@
               'ul',
               {},
               c.conflicts.map((k) => h('li', {}, h('strong', { text: k.parts.map((id) => (state.byId.get(id) || { model: id }).model).join(' + ') + ': ' }), k.reason))
-            )
+            ),
+            suggestionList(c.suggestions || [])
           )
         );
       if (c.missing.length)
@@ -549,6 +672,38 @@
     );
   }
 
+  function suggestionList(list) {
+    const items = list
+      .map((sg, i) => {
+        const from = state.byId.get(sg.replace);
+        const to = state.byId.get(sg.with);
+        if (!from || !to) return null;
+        const diff = (to.purchase_price_ore || 0) - (from.purchase_price_ore || 0);
+        return h(
+          'li',
+          { class: 'suggestion' },
+          h(
+            'p',
+            {},
+            `Byt ${CAT_LABEL[sg.category].toLowerCase()} `,
+            h('strong', { text: from.model }),
+            ' mot ',
+            h('strong', { text: partName(to) }),
+            ` (${diff === 0 ? 'samma pris' : (diff > 0 ? '+' : '−') + price(Math.abs(diff))})`,
+            sg.resolves_all ? ' – löser alla konflikter.' : ' – löser en del av konflikterna.'
+          ),
+          h(
+            'button',
+            { type: 'button', class: 'secondary', id: `apply-suggestion-${i}`, onclick: () => choose(sg.category, sg.with, sg.category === 'storage' ? sg.replace : null) },
+            `Byt till ${to.model}`
+          )
+        );
+      })
+      .filter(Boolean);
+    if (!items.length) return h('p', { text: 'Vi hittade inget enskilt byte som löser konflikten. Ta bort en av delarna och välj en som inte är utgråad.' });
+    return h('div', { class: 'suggestions' }, h('h4', { text: '💡 Förslag' }), h('ul', {}, items));
+  }
+
   async function addToCart() {
     // Kontrollera på servern på nytt innan bygget läggs i varukorgen (KR-016 – KR-018).
     const r = await api('POST', '/api/build/check', { build: buildPayload() });
@@ -572,10 +727,15 @@
     }
     state.cart.push({ id: uid(), build: r.data.build, total_ore: r.data.total_ore, added_at: new Date().toISOString() });
     saveCart();
-    state.flash = { type: 'ok', text: 'Bygget ligger nu i varukorgen. Du kan fortsätta bygga eller gå till varukorgen.' };
-    announce('Bygget har lagts i varukorgen.');
+    // Komponentvalen töms så att nästa bygge börjar från början.
+    state.build = emptyBuild();
+    state.open = null;
+    saveBuild();
+    state.flash = { type: 'ok', text: '🎁 Bygget ligger nu i varukorgen och bygglistan är tömd. Bygg en dator till eller gå till varukorgen.' };
+    announce('Bygget har lagts i varukorgen. Bygglistan är tömd.');
     render();
-    focusLater('add-to-cart');
+    runCheck(false);
+    focusLater('random-build');
   }
 
   // ---------------------------------------------------------------- varukorg
@@ -585,7 +745,15 @@
       const ids = cat.key === 'storage' ? build.storage || [] : build[cat.key] ? [build[cat.key]] : [];
       for (const id of ids) {
         const p = state.byId.get(id);
-        lis.push(h('li', {}, h('span', {}, h('span', { class: 'cat', text: cat.label }), p ? partName(p) : id), h('span', { text: p ? price(p.purchase_price_ore) : '' })));
+        const qty = cat.key === 'ram' ? build.ram_count || 1 : 1;
+        lis.push(
+          h(
+            'li',
+            {},
+            h('span', {}, h('span', { class: 'cat', text: cat.label }), `${qty > 1 ? qty + ' × ' : ''}${p ? partName(p) : id}`),
+            h('span', { text: p ? price(p.purchase_price_ore * qty) : '' })
+          )
+        );
       }
     }
     return h('ul', { class: 'build-lines' }, lis);
@@ -620,7 +788,7 @@
                 class: 'secondary',
                 id: `edit-cart-${i}`,
                 onclick: () => {
-                  state.build = JSON.parse(JSON.stringify(item.build));
+                  state.build = { ...emptyBuild(), ...JSON.parse(JSON.stringify(item.build)) };
                   saveBuild();
                   state.flash = { type: 'info', text: `Datorbygge ${i + 1} har laddats in i bygglistan. Det ligger kvar i varukorgen tills du tar bort det.` };
                   runCheck(false);
@@ -1239,6 +1407,7 @@
       state.cart = state.cart.filter((c) => c.id !== item.id);
       saveCart();
       state.checkout = null;
+      state.justOrdered = r.data.order_number; // visar tomten överst på ordersidan
       state.flash = { type: 'ok', text: `Tack! Din beställning är bekräftad. Ordernummer: ${r.data.order_number}.` };
       announce(`Beställningen är bekräftad med ordernummer ${r.data.order_number}.`);
       navigate(`#/order/${encodeURIComponent(r.data.order_number)}`);
@@ -1319,10 +1488,36 @@
   }
 
   const STATUSES = ['Beställd', 'Under montering', 'Klar för leverans', 'På väg', 'Levererad'];
+  function creepySanta() {
+    return h(
+      'div',
+      { class: 'creepy-santa' },
+      h(
+        'div',
+        { class: 'speech-bubble', 'aria-hidden': 'true' },
+        h('span', { class: 'ho' }, 'Ho'),
+        ' ',
+        h('span', { class: 'ho' }, 'ho'),
+        ' ',
+        h('span', { class: 'ho' }, 'ho…'),
+        h('small', { class: 'aside' }, 'Tack för affären.')
+      ),
+      h('img', {
+        src: '/smug-santa.svg',
+        alt: 'En självbelåten tomte blinkar, flinar snett och håller en säck pengar. Han säger ”Ho ho ho… tack för affären.”',
+        width: '230',
+        height: '261',
+        class: 'santa-img',
+      })
+    );
+  }
+
   function viewOrder(number) {
     const gate = requireLogin('Beställning', `#/order/${encodeURIComponent(number || '')}`);
     if (gate) return gate;
-    const content = [h('h1', { text: `Beställning ${number}` })];
+    const content = [];
+    if (state.justOrdered === number) content.push(creepySanta());
+    content.push(h('h1', { text: `Beställning ${number}` }));
     const flash = flashBox();
     if (flash) content.push(flash);
     if (!orderCache[number]) {
@@ -1372,7 +1567,7 @@
             h('dd', { text: `${price(o.total_ore)} exkl. moms` })
           ),
           h('h3', { text: 'Delar' }),
-          h('ul', { class: 'build-lines' }, o.parts.map((p) => h('li', {}, h('span', {}, h('span', { class: 'cat', text: p.category_label }), `${p.vendor ? p.vendor + ' ' : ''}${p.model}`))))
+          h('ul', { class: 'build-lines' }, o.parts.map((p) => h('li', {}, h('span', {}, h('span', { class: 'cat', text: p.category_label }), `${p.quantity > 1 ? p.quantity + ' × ' : ''}${p.vendor ? p.vendor + ' ' : ''}${p.model}`))))
         ),
         h('a', { href: '#/bestallningar' }, 'Till mina beställningar')
       );

@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { loadCatalog, CATEGORIES } = require('./lib/catalog');
-const { checkBuild } = require('./lib/compat');
+const { checkBuild, blockedOptions, suggestAlternatives, randomBuild } = require('./lib/compat');
 const { openDb, hashPassword, verifyPassword, sha256, transaction } = require('./lib/db');
 const delivery = require('./lib/delivery');
 
@@ -155,7 +155,8 @@ function createApp({ catalog = loadCatalog(), db = openDb(), now = () => new Dat
       const ids = key === 'storage' ? build.storage : build[key] ? [build[key]] : [];
       for (const id of ids) {
         const c = catalog.byId.get(id);
-        parts.push({ id, category: key, category_label: label, model: c ? c.model : '(borttagen ur katalogen)', vendor: c ? c.vendor : null });
+        const quantity = key === 'ram' ? build.ram_count || 1 : 1;
+        parts.push({ id, category: key, category_label: label, model: c ? c.model : '(borttagen ur katalogen)', vendor: c ? c.vendor : null, quantity });
       }
     }
     const route = delivery.findRoute(o.route_id);
@@ -204,7 +205,17 @@ function createApp({ catalog = loadCatalog(), db = openDb(), now = () => new Dat
   // Bygglista (KR-006 – KR-018)
   route('POST', /^\/api\/build\/check$/, async (req) => {
     const body = await readJson(req);
-    return checkBuild(catalog, body.build);
+    const result = checkBuild(catalog, body.build);
+    if (result.status === 'invalid') return result;
+    // Delar som inte passar med nuvarande val gråas ut, och konflikter får förslag på ersättare.
+    return { ...result, blocked: blockedOptions(catalog, body.build), suggestions: suggestAlternatives(catalog, body.build, result) };
+  });
+
+  // Slumpat, komplett och kompatibelt bygge med ett knapptryck.
+  route('POST', /^\/api\/build\/random$/, () => {
+    const build = randomBuild(catalog);
+    if (!build) throw new HttpError(503, 'Det gick inte att slumpa fram ett kompatibelt bygge just nu. Försök igen.');
+    return { build, check: checkBuild(catalog, build) };
   });
 
   // Konto (KR-019 – KR-026, KR-042, KR-043)

@@ -176,6 +176,20 @@ test('Julafton: 15–16 kan inte bokas (Kalle Anka) och andra datum nekas', asyn
   assert.deepEqual(slots.config.blackouts.map((b) => [b.start, b.end]), [['15:00', '16:00']]);
 });
 
+test('Bygglistan: kontrollen ger utgråning och förslag, och slumpat bygge går att beställa', async () => {
+  const c = client();
+  const chk = await c('POST', '/api/build/check', { build: { ...GOOD, motherboard: 'mb-z890-tomahawk' } });
+  assert.equal(chk.status, 200);
+  assert.equal(chk.data.status, 'conflict');
+  assert.ok(chk.data.suggestions.length);
+  assert.ok(Object.keys(chk.data.blocked).length);
+  const rnd = await c('POST', '/api/build/random');
+  assert.equal(rnd.status, 200);
+  assert.equal(rnd.data.check.status, 'ok');
+  const again = await c('POST', '/api/build/check', { build: rnd.data.build });
+  assert.equal(again.data.approved, true);
+});
+
 test('KR-049: interna fel visar inga detaljer, ogiltig JSON ger 400', async () => {
   const res = await fetch(base + '/api/build/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{oj' });
   assert.equal(res.status, 400);

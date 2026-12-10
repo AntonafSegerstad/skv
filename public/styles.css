@@ -265,3 +265,87 @@ dl.facts dd { margin: 0; }
 .status-box.kalle-notice { border-color: var(--cta); background: #fff1f3; color: var(--text); }
 .kalle-notice strong { color: var(--cta); }
 .slot.closed { border-color: var(--cta); border-style: dotted; color: var(--bad); background: #fff1f3; }
+
+/* ---------- Tydligare knappar i sidhuvudet ---------- */
+.nav-list { gap: 0.6rem; }
+.nav-list a.nav-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  padding: 0.55rem 1.1rem;
+  font-size: 1.02rem;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+.nav-list a.nav-btn:hover { background: rgba(255, 255, 255, 0.24); border-color: #ffffff; }
+.nav-list a.nav-btn[aria-current="page"] {
+  background: var(--surface); color: var(--primary); border-color: var(--gold);
+  box-shadow: 0 3px 0 var(--gold);
+}
+.nav-list a.nav-account { background: var(--gold); color: var(--gold-text); border-color: var(--gold); box-shadow: 0 3px 0 #b8860b; }
+.nav-list a.nav-account:hover { background: #ffd866; color: var(--gold-text); }
+.nav-list a.nav-account[aria-current="page"] { background: var(--surface); color: var(--primary); }
+.nav-icon { font-size: 1.15em; line-height: 1; }
+.nav-list a.nav-btn .badge { background: var(--cta); color: #ffffff; }
+.nav-list a.nav-btn[aria-current="page"] .badge { background: var(--cta); color: #ffffff; }
+
+/* ---------- Verktygsrad i byggvyn ---------- */
+.build-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1.25rem; }
+button.fun {
+  background: linear-gradient(135deg, #7b2ff7, #c41230); border-color: #6a1fd6; box-shadow: 0 4px 0 #4b148f;
+  font-size: 1.05rem;
+}
+button.fun:hover { background: linear-gradient(135deg, #6a1fd6, #9c0e26); box-shadow: 0 6px 0 #3a0f70; }
+
+/* ---------- Antal minneskit ---------- */
+.qty { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
+.qty-label { font-weight: 800; }
+.qty-btn { min-width: 44px; padding: 0.3rem 0.6rem; font-size: 1.2rem; }
+.qty-value { min-width: 2ch; text-align: center; font-weight: 900; font-size: 1.2rem; }
+.qty .hint { margin: 0; flex-basis: 100%; }
+
+/* ---------- Utgråade delar som inte passar ---------- */
+.part.is-blocked { background: #f1eff4; border-style: dashed; border-color: #b9b3c6; }
+.part.is-blocked:hover { transform: none; box-shadow: none; }
+.part.is-blocked .part-name, .part.is-blocked .part-specs, .part.is-blocked .part-price { color: #5f5970; }
+.blocked-reason { margin: 0.3rem 0 0; font-size: 0.92rem; color: var(--bad); font-weight: 600; }
+.blocked-reason::before { content: "⛔ "; }
+
+/* ---------- Förslag vid konflikt ---------- */
+.suggestions { margin-top: 0.75rem; padding-top: 0.6rem; border-top: 2px dashed currentColor; color: var(--text); }
+.suggestions h4 { margin: 0 0 0.35rem; font-size: 1rem; color: var(--text); }
+.suggestions ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.suggestion p { margin: 0 0 0.35rem; }
+.suggestion button { width: 100%; }
+
+/* ---------- Självbelåten tomte efter bekräftad beställning ("du har blivit blåst") ---------- */
+.creepy-santa {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  margin: 1.5rem auto 0; padding: 1.25rem 1rem 0; max-width: 34rem; overflow: hidden;
+  border-radius: var(--radius);
+  /* Varmt, lite skumt "bakrumsljus" */
+  background: radial-gradient(ellipse at 50% 85%, #f6d58a 0%, #b88a3e 32%, #4a3420 70%, #24190f 100%);
+  box-shadow: 0 10px 30px rgba(36, 25, 15, 0.35);
+}
+.santa-img { display: block; width: 230px; height: auto; transform-origin: 50% 100%; animation: santa-smug 4s ease-in-out infinite; }
+.speech-bubble {
+  position: relative;
+  background: #fffdf5; color: var(--text); border: 3px solid #1f1a2e; border-radius: 22px;
+  padding: 0.5rem 1.3rem 0.6rem; font-size: 1.8rem; font-weight: 900; letter-spacing: 0.02em; text-align: center;
+  box-shadow: 4px 4px 0 #1f1a2e;
+}
+.speech-bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%);
+  border: 12px solid transparent; border-top: 16px solid #1f1a2e; border-bottom: 0;
+}
+.speech-bubble .ho { display: inline-block; animation: ho-chuckle 1.6s ease-in-out infinite; }
+.speech-bubble .ho:nth-child(2) { animation-delay: 0.2s; }
+.speech-bubble .ho:nth-child(3) { animation-delay: 0.4s; }
+.speech-bubble .aside { display: block; font-size: 0.95rem; font-weight: 600; font-style: italic; color: var(--muted); letter-spacing: 0; }
+@keyframes ho-chuckle {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+/* Lutar sig tillbaka, nöjd med affären */
+@keyframes santa-smug {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(2deg) translateY(-2px); }
+}
